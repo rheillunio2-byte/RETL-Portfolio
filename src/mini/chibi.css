@@ -1,0 +1,63 @@
+/* Chibi RETL — expressions via [data-mood] on any ancestor */
+.cb-defs{position:absolute}
+.cb{overflow:visible;display:block}
+.cb-shadow{fill:rgba(0,0,0,.5);transform-box:fill-box;transform-origin:center;animation:cbShadow 3.2s ease-in-out infinite}
+.cb-bob{animation:cbFloat 3.2s ease-in-out infinite}
+.cb-head{transform-origin:60px 84px;animation:cbTilt 5s ease-in-out infinite}
+.cb-glasses{fill:rgba(143,208,255,.07);stroke:#b6c9e6;stroke-width:1.7;stroke-linecap:round}
+.cb-glasses path{fill:none}
+.cb-eyes{transform:translate(calc(var(--ex,0)*.6px),calc(var(--ey,0)*.55px));transition:transform .18s ease-out}
+.cb-eye{transform-box:fill-box;transform-origin:center;animation:cbBlink 5.2s infinite}
+.cb-eye-r{animation-delay:.05s}
+.cb-ball{fill:url(#cb-g-eye);transform-box:fill-box;transform-origin:center;transition:opacity .15s,transform .2s}
+.cb-spark{fill:#fff;opacity:.95;transition:opacity .15s}
+.cb-arc{fill:none;stroke:#1a1226;stroke-width:2.7;stroke-linecap:round;opacity:0;transition:opacity .15s}
+.cb-mouth{opacity:0;fill:none;stroke:#6b2f26;stroke-width:2.1;stroke-linecap:round;transition:opacity .14s}
+.cb-m-smile{opacity:1}
+.cb-m-grin,.cb-m-o,.cb-m-talk{stroke:none}
+.cb-m-talk{transform-box:fill-box;transform-origin:center}
+.cb-blush{fill:#ff8aa0;opacity:0;transition:opacity .2s}
+.cb-think circle{fill:#8fd0ff;opacity:0}
+.cb-arm-r{transform-origin:81px 97px}
+
+[data-mood="happy"] .cb-ball,[data-mood="happy"] .cb-spark{opacity:0}
+[data-mood="happy"] .cb-arc{opacity:1}
+[data-mood="happy"] .cb-m-smile{opacity:0}[data-mood="happy"] .cb-m-grin{opacity:1}
+[data-mood="happy"] .cb-blush{opacity:.5}
+[data-mood="happy"] .cb-eye{animation:none}
+
+[data-mood="thinking"] .cb-eyes{transform:translate(2.4px,-2.6px)}
+[data-mood="thinking"] .cb-m-smile{opacity:0}[data-mood="thinking"] .cb-m-flat{opacity:1}
+[data-mood="thinking"] .cb-think circle{animation:cbDots 1.1s ease-in-out infinite}
+[data-mood="thinking"] .cb-think circle:nth-child(2){animation-delay:.18s}
+[data-mood="thinking"] .cb-think circle:nth-child(3){animation-delay:.36s}
+
+[data-mood="surprised"] .cb-ball{transform:scale(1.2)}
+[data-mood="surprised"] .cb-m-smile{opacity:0}[data-mood="surprised"] .cb-m-o{opacity:1}
+[data-mood="surprised"] .cb-bob{animation-duration:1.2s}
+
+[data-mood="wink"] .cb-eye-r .cb-ball,[data-mood="wink"] .cb-eye-r .cb-spark{opacity:0}
+[data-mood="wink"] .cb-arc-r{opacity:1}
+[data-mood="wink"] .cb-m-smile{opacity:0}[data-mood="wink"] .cb-m-grin{opacity:1}
+[data-mood="wink"] .cb-blush{opacity:.4}
+
+[data-mood="sleepy"] .cb-eye{animation:none;transform:scaleY(.15)}
+[data-mood="sleepy"] .cb-m-smile{opacity:0}[data-mood="sleepy"] .cb-m-flat{opacity:1}
+[data-mood="sleepy"] .cb-bob{animation-duration:6s}
+
+/* talking: mouth flaps while a reply is typing / the welcome speaks */
+.is-talking .cb-mouth{opacity:0}
+.is-talking .cb-m-talk{opacity:1;animation:cbTalk .2s ease-in-out infinite alternate}
+.is-talking .cb-head{animation:cbNod .3s ease-in-out infinite alternate}
+.is-talking .cb-ball{opacity:1}.is-talking .cb-arc{opacity:0}
+
+@keyframes cbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes cbShadow{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(.86);opacity:.32}}
+@keyframes cbTilt{0%,100%{transform:rotate(0)}50%{transform:rotate(1.6deg)}}
+@keyframes cbBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes cbDots{0%,100%{opacity:.1}50%{opacity:1}}
+@keyframes cbTalk{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
+@keyframes cbNod{from{transform:translateY(0) rotate(-.9deg)}to{transform:translateY(1.4px) rotate(.9deg)}}
+@keyframes cbWave{from{transform:rotate(-125deg)}to{transform:rotate(-70deg)}}
+
+@media(prefers-reduced-motion:reduce){.cb *{animation:none!important}}

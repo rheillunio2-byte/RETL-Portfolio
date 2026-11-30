@@ -2,6 +2,11 @@ import { playIntro } from "./intro.js";
 import "./extras.js";
 import "./frames.js";
 import "./star.js";
+import { whenAudioReady } from "./sound.js";   // v3: always-on sound; a "press any key" gate unlocks audio
+import "./mini/mini-retl.js";               // v3: Mini RETL companion
+import "./polish.js";                       // v3: project tags, about tabs, research + certificate details
+import "./tech.js";                         // v3: Technology Map
+import "./shortcuts.js";                    // v3: keyboard shortcuts
 const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 $("#year").textContent = new Date().getFullYear();
@@ -34,7 +39,7 @@ const ready = () => {
   startReveals();
 };
 if (!location.hash) { try { history.scrollRestoration = "manual"; } catch {} window.scrollTo(0, 0); }
-playIntro({ onEnter: ready }).catch(err => { console.error("[intro]", err); document.getElementById("boot")?.remove(); ready(); });
+whenAudioReady().then(() => playIntro({ onEnter: ready })).catch(err => { console.error("[intro]", err); document.getElementById("boot")?.remove(); ready(); });
 setTimeout(() => { if (!started && !document.getElementById("boot")) ready(); }, 1500); // safety: intro element missing/removed
 
 // Section tracking — feeds the React Dock (see islands.jsx)
@@ -261,16 +266,32 @@ if (timeline) {
 // ---------- v2.2: certificates lightbox + functional contact form ----------
 const lightbox = $("#lightbox");
 if (lightbox) {
-  const lbImg = $("img", lightbox), lbCap = $("figcaption", lightbox);
-  let opener = null;
+  const lbImg = $("img", lightbox), lbCap = $("figcaption", lightbox), prevBtn = $(".lb-prev", lightbox), nextBtn = $(".lb-next", lightbox);
+  const certs = $$("[data-cert]");
+  let opener = null, index = 0;
+  const show = i => {
+    index = (i + certs.length) % certs.length;
+    const b = certs[index];
+    lbImg.src = b.dataset.cert; lbImg.alt = b.dataset.title; lbCap.textContent = `${b.dataset.title}  ·  ${index + 1} / ${certs.length}`;
+  };
   const closeLb = () => { lightbox.classList.remove("is-open"); setTimeout(() => { lightbox.hidden = true; lbImg.removeAttribute("src"); }, 260); opener?.focus(); document.body.style.overflow = ""; };
-  const openLb = (src, title, from) => {
-    opener = from; lbImg.src = src; lbImg.alt = title; lbCap.textContent = title;
+  const openLb = (i, from) => {
+    opener = from; show(i);
+    prevBtn.hidden = nextBtn.hidden = certs.length < 2;
     lightbox.hidden = false; requestAnimationFrame(() => lightbox.classList.add("is-open")); document.body.style.overflow = "hidden"; $(".lb-close", lightbox).focus();
   };
-  $$("[data-cert]").forEach(btn => btn.addEventListener("click", () => openLb(btn.dataset.cert, btn.dataset.title, btn)));
-  lightbox.addEventListener("click", e => { if (e.target === lightbox || e.target.closest(".lb-close")) closeLb(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !lightbox.hidden) closeLb(); });
+  certs.forEach((btn, i) => btn.addEventListener("click", () => openLb(i, btn)));
+  lightbox.addEventListener("click", e => {
+    if (e.target === lightbox || e.target.closest(".lb-close")) closeLb();
+    else if (e.target.closest(".lb-prev")) show(index - 1);
+    else if (e.target.closest(".lb-next")) show(index + 1);
+  });
+  document.addEventListener("keydown", e => {
+    if (lightbox.hidden) return;
+    if (e.key === "Escape") closeLb();
+    else if (e.key === "ArrowLeft") show(index - 1);
+    else if (e.key === "ArrowRight") show(index + 1);
+  });
 }
 
 const contactForm = $("#contact-form");
@@ -308,6 +329,7 @@ if (contactForm) {
       contactForm.reset(); counter.textContent = "0 / 1000";
       contactForm.classList.add("is-sent");
       say("Message sent. Thank you — I'll get back to you soon.", "success");
+      window.dispatchEvent(new Event("retl:contact-sent"));
       setTimeout(() => contactForm.classList.remove("is-sent"), 6000);
     } catch {
       const link = document.createElement("a");
