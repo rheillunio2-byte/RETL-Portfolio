@@ -9,6 +9,8 @@
    size ('' = huge · 'md' · 'lg'), grad (gradient fill), cta (show button).
    ===================================================================== */
 import { createLogoForm } from "./boot-logo.js";
+import { sfx } from "./sound.js";
+import { playWelcome } from "./mini/welcome.js";
 
 // Cold-boot terminal that types out before the eye wakes (project names come from the portfolio).
 export const BOOT_LINES = [
@@ -304,10 +306,11 @@ export function playIntro({ onEnter } = {}) {
       eyeHost.classList.remove("glitch");
       void eyeHost.offsetWidth;
       eyeHost.classList.add("glitch");
+      sfx.play("microGlitch");
       later(() => eyeHost.classList.remove("glitch"), ms);
     };
     const burst = () => {
-      root.classList.remove("burst"); void root.offsetWidth; root.classList.add("burst");
+      root.classList.remove("burst"); void root.offsetWidth; root.classList.add("burst"); sfx.play("burst");
       later(() => root.classList.remove("burst"), 180);
     };
     FLICKERS.forEach(t => later(() => glitchEye(120), AT(t)));
@@ -393,6 +396,7 @@ export function playIntro({ onEnter } = {}) {
     }
     function showCTA() {
       ctaShown = true;
+      sfx.play("ready");
       ctaEl.classList.add("show");
       tracking = true;
       pupilTarget = 20;
@@ -411,6 +415,7 @@ export function playIntro({ onEnter } = {}) {
     (async () => {
       await sleep(AT(AWAKE_AT));
       root.classList.add("is-awake");
+      sfx.play("eyeOpen");
       await sleep(1900 - AWAKE_AT);
       const beats = INTRO_COPY.beats;
       for (let i = 0; i < beats.length; i++) {
@@ -517,6 +522,7 @@ export function playIntro({ onEnter } = {}) {
       root.classList.add("exiting");
       root.classList.remove("burst", "is-booting");
       glitchEye(200);
+      sfx.play("dive");                // the eye closes in
       g.tx = 0; g.ty = 0;
       pupilTarget = 70;              // dilate while we fall in
       eye.rdLock.textContent = "LOCK ● ENGAGED";
@@ -524,29 +530,42 @@ export function playIntro({ onEnter } = {}) {
       timers.forEach(clearTimeout); timers.clear();
       const T = (fn, ms) => setTimeout(fn, ms);
 
-      let flashAt = 780;
+      let flashAt = 780, welcomeAt = null;
       if (!fast && logo.ready()) {
         const r = eyeHost.getBoundingClientRect();
         const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        T(() => { logo.start(cx, cy); }, 600);
+        T(() => { logo.start(cx, cy); sfx.play("logoForm"); }, 600);
+        T(() => sfx.play("logoLock"), 600 + logo.solidEnd);
         flashAt = 600 + logo.solidEnd + 160;
-      }
-      T(() => { root.querySelector(".boot-flash").classList.add("go"); }, flashAt);
-      T(() => { try { onEnter?.(); } catch (e) { console.error(e); } }, flashAt + 120);   // hero starts animating under the veil
-      T(() => { root.classList.add("is-gone"); }, flashAt + 270);
-      T(() => {
-        dead = true; cancelAnimationFrame(raf);
-        logo.stop();
-        window.removeEventListener("pointermove", onPointer);
-        window.removeEventListener("keydown", onKey);
-        try { xhairRoot?.unmount(); } catch {}
-        root.remove();
-        resolve();
-      }, flashAt + 1270);
+        welcomeAt = 600 + logo.solidEnd + 500;     // let the RETL logo land first, then chibi Rheil says hello
+      } else if (!fast) welcomeAt = 900;           // logo not ready yet: still say hello (only Skip / Esc bypass it)
+      // flash → reveal the portfolio → the chibi glitches in at the bottom-right as the chatbot
+      const reveal = base => {
+        T(() => { root.querySelector(".boot-flash").classList.add("go"); sfx.play("flash"); }, base);
+        T(() => { try { onEnter?.(); } catch (e) { console.error(e); } }, base + 120);   // hero starts animating under the veil
+        T(() => { root.classList.add("is-gone"); }, base + 270);
+        T(() => window.dispatchEvent(new CustomEvent("retl:mini-appear", { detail: { glitch: true } })), base + 950);
+        T(() => {
+          dead = true; cancelAnimationFrame(raf);
+          logo.stop();
+          window.removeEventListener("pointermove", onPointer);
+          window.removeEventListener("keydown", onKey);
+          try { xhairRoot?.unmount(); } catch {}
+          root.remove();
+          resolve();
+        }, base + 1270);
+      };
+      if (welcomeAt != null) {
+        T(async () => {
+          try { await playWelcome(root); } catch (e) { console.warn("[welcome]", e); }
+          reveal(0);
+        }, welcomeAt);
+      } else reveal(flashAt);
     };
 
     const onKey = e => {
       if (e.key === "Escape") { e.preventDefault(); dead = true; timers.forEach(clearTimeout); enter(true); return; }
+      if (e.target?.closest?.(".boot-skip")) return;      // let the skip button handle its own keys
       if ((e.key === "Enter" || e.key === " ") && ctaShown && !enterBtn.disabled) { e.preventDefault(); enter(); }
     };
     window.addEventListener("keydown", onKey);

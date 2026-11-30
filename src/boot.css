@@ -213,3 +213,13 @@
   .boot-title{font-size:clamp(34px,9vh,70px)}
 }
 @media(prefers-reduced-motion:reduce){.boot{display:none}}
+
+/* v3 · "press any key" gate: unlocks audio so the intro's first sound is heard */
+.audio-gate{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;border:0;cursor:pointer;color:#cfe6ff;
+  background:radial-gradient(ellipse at 50% 45%,#150f26,#050309 70%)}
+.audio-gate b{font:800 clamp(44px,9vw,84px)/1 var(--font,'Manrope',sans-serif);letter-spacing:-.06em;background:linear-gradient(100deg,#f0e8ff,#c5a2ff 50%,#4da3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.audio-gate__t{font:10px var(--mono,'DM Mono',monospace);letter-spacing:.26em;color:#8fa3c4;animation:agBlink 1.6s ease-in-out infinite;text-align:center;padding:0 20px;line-height:2}
+.audio-gate__mark{width:54px;height:54px;border-radius:50%;border:1px solid rgba(143,208,255,.4);position:relative;box-shadow:0 0 40px rgba(77,163,255,.25);animation:agPulse 1.8s ease-in-out infinite}
+.audio-gate__mark:after{content:"";position:absolute;inset:18px;border-radius:50%;background:#8fd0ff;box-shadow:0 0 16px #4da3ff}
+.audio-gate:focus-visible{outline:2px solid #4da3ff;outline-offset:-8px}
+@keyframes agBlink{50%{opacity:.35}}@keyframes agPulse{50%{transform:scale(1.12);opacity:.7}}

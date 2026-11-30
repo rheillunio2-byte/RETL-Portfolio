@@ -34,6 +34,8 @@ const toast = msg => {
   toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
 };
 
+window.addEventListener("retl:toast", e => { if (e.detail) toast(String(e.detail)); });
+
 /* ---------------------------------------------------------------- */
 /* Command palette                                                  */
 /* ---------------------------------------------------------------- */
@@ -67,6 +69,9 @@ function gatherItems() {
   });
   items.push({ group: "ACTIONS", icon: "★", label: "Star this portfolio on GitHub", hint: "GITHUB", keys: "star github repo source like support", run: () => window.open("https://github.com/rheillunio2-byte/RETL-Portfolio", "_blank", "noopener") });
   items.push({ group: "ACTIONS", icon: "↑", label: "Back to top", hint: "SCROLL", keys: "top start up", run: () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }) });
+  const act = detail => () => window.dispatchEvent(new CustomEvent("retl:action", { detail }));
+  items.push({ group: "ACTIONS", icon: "✦", label: "Ask Mini RETL", hint: "CHAT · M", keys: "mini retl chat assistant guide help ask question bot", run: act("mini-open") });
+  items.push({ group: "ACTIONS", icon: "⌨", label: "Keyboard shortcuts", hint: "?", keys: "keyboard shortcuts hotkeys keys help", run: act("shortcuts") });
   items.push({ group: "ACTIONS", icon: "▓", label: "Run debug mode", hint: "EASTER EGG", keys: "debug matrix rain konami secret", run: () => setTimeout(debugRain, 250) });
   return items;
 }
@@ -175,6 +180,7 @@ if (topRight) {
   topRight.insertBefore(btn, topRight.firstChild);
 }
 
+window.addEventListener("retl:action", e => { if (e.detail === "palette") palette.show(); });
 window.addEventListener("keydown", e => {
   if ((e.key === "k" || e.key === "K") && (e.metaKey || e.ctrlKey)) { e.preventDefault(); palette.toggle(); return; }
   if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey && !typing(e.target) && !palette.isOpen) { e.preventDefault(); palette.show(); }
