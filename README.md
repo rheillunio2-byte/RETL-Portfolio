@@ -64,7 +64,9 @@ A cinematic, dark-and-purple portfolio with a robot-eye intro, a command palette
 - Floating **Dock** navigation instead of a sidebar, with active-section tracking
 - Project category tabs, curated featured work **plus live GitHub repository sync**
 - Working contact form with validation, honeypot, cooldown and a `mailto:` fallback
-- Silent by design. The portfolio makes no sound.
+- **Sound identity**: synthesized UI sounds (no audio files), always on and loud; a "press any key" gate unlocks audio so the intro's first sound plays.
+- **Mini RETL**: a floating companion that answers questions from the portfolio's real content (scripted, not a live AI; Gemini-ready via your own proxy, see [docs/MINI-RETL.md](docs/MINI-RETL.md)).
+- **Technology Map**, About tabs, tag chips, keyboard shortcuts (`1`–`8`, `M`, `S`, `?`), certificate lightbox navigation, custom 404.
 
 ## Tech stack
 
