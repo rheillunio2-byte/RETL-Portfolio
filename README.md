@@ -1,11 +1,6 @@
 <div align="center">
 
-<img src="public/brand/retl-wordmark.png" alt="RETL" height="64">
-
-# RETL — Developer Portfolio
-
-**Building ideas into real things.**
-A cinematic, dark-and-purple portfolio with a robot-eye intro, a command palette, holographic cards, a drifting 3D project wall and a lot of small details.
+<img src="docs/assets/retl-readme-header.gif" alt="RETL | DEVELOPER PORTFOLIO. Building ideas into real things." width="100%">
 
 [![Stars](https://img.shields.io/github/stars/rheillunio2-byte/RETL-Portfolio?style=for-the-badge&logo=github&color=a875ff&labelColor=100d17)](https://github.com/rheillunio2-byte/RETL-Portfolio/stargazers)
 [![Forks](https://img.shields.io/github/forks/rheillunio2-byte/RETL-Portfolio?style=for-the-badge&logo=github&color=7541c7&labelColor=100d17)](https://github.com/rheillunio2-byte/RETL-Portfolio/network/members)
@@ -15,191 +10,180 @@ A cinematic, dark-and-purple portfolio with a robot-eye intro, a command palette
 
 </div>
 
-<!-- Add a screenshot or GIF at docs/preview.png, then uncomment:
-<p align="center"><img src="docs/preview.png" alt="RETL portfolio preview" width="900"></p>
--->
+## Introduction
 
-> ### ⭐ Like this portfolio? Leave a star!
-> If this project inspired you, taught you something, or just looked cool, **[give it a star on GitHub](https://github.com/rheillunio2-byte/RETL-Portfolio)**. It's free, takes one click, and helps other people find it. Forks, remixes and ideas are welcome too — see [CONTRIBUTING.md](CONTRIBUTING.md).
+This is the source of **RETL's developer portfolio**: a cinematic, dark-and-purple site that introduces Rheil Evans Lunio (RETL), a Computer Science student and developer in Cagayan de Oro, Philippines, and shows the work behind 12 projects, a published research paper and the technologies used.
 
----
+It is a Vite site written in plain HTML, CSS and vanilla JavaScript, with a few React 19 "islands" and one WebGL effect. The goal is a site people remember **and** one that gives recruiters and collaborators real evidence: project categories, status, stack, features, honest limitations, and links to the source.
+
+> **Like it? [Star the repo](https://github.com/rheillunio2-byte/RETL-Portfolio).** Ideas and fixes are welcome too; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Preview
+
+<p align="center"><img src="docs/assets/preview-hero.jpg" alt="Hero section of the RETL portfolio" width="860"></p>
+
+| Project wall and filters | Project detail dialog |
+|---|---|
+| <img src="docs/assets/preview-projects.jpg" alt="Project cards with category filters and status badges"> | <img src="docs/assets/preview-project-details.jpg" alt="Detail dialog for the PhishLens project"> |
+
+| Mini RETL | Mobile |
+|---|---|
+| <img src="docs/assets/preview-mini-retl.jpg" alt="Mini RETL answering a question"> | <img src="docs/assets/preview-mobile.jpg" alt="Mobile layout" width="260"> |
+
+*Screenshots were captured from the production build in headless Chromium. Because that environment has no internet access, the GitHub sync shows its fallback state and web fonts fall back to system fonts; the real site loads Manrope and DM Mono.*
 
 ## Contents
 
-- [Highlights](#highlights)
-- [Tech stack](#tech-stack)
-- [Quick start](#quick-start)
-- [Keyboard shortcuts & easter eggs](#keyboard-shortcuts--easter-eggs)
-- [Project structure](#project-structure)
-- [Make it yours](#make-it-yours)
-- [Deploy](#deploy)
-- [Accessibility & performance](#accessibility--performance)
-- [Contributing](#contributing)
-- [License & credits](#license--credits)
-- [Connect](#connect)
+[Key features](#key-features) · [Architecture](#technical-architecture) · [Tech stack](#technology-stack) · [Setup](#installation-and-setup) · [Environment variables](#environment-variables) · [Scripts](#available-scripts) · [Project showcase](#project-showcase) · [Mini RETL](#mini-retl-architecture) · [API integrations](#api-integrations) · [Deploy](#deployment) · [Performance and accessibility](#performance-and-accessibility) · [Known limitations](#known-limitations) · [Roadmap](#roadmap) · [Contributing and license](#contributing-and-license)
 
-## Highlights
-
-**The experience**
+## Key features
 
 | | |
 |---|---|
-| 🎬 **Cinematic intro** | A cold-boot terminal types out, a robot eye glitches awake, scans the room and tracks your cursor, asks *"Are you ready?"*, then dives into the pupil while particles form the RETL emblem. A React Bits **Crosshair** follows the cursor, locks onto buttons and pings on click. Skippable (button / <kbd>Esc</kbd>); the Enter button unlocks only once the page has really loaded. Reduced-motion visitors bypass it. |
-| ⌨️ **Command palette** | <kbd>Ctrl/⌘</kbd> + <kbd>K</kbd> or <kbd>/</kbd>: fuzzy-search sections, open any project repo, visit socials, copy the email. It builds itself from the page, so new projects appear automatically. |
-| ⚡ **ElectricLogo** | Lightning traces the RETL emblem in the hero and reacts to the cursor (WebGL via `ogl`). |
-| 🪄 **Hero details** | Cursor-lit grid spotlight, typed role line, line-reveal headline, live Cagayan de Oro clock, parallax, magnetic buttons. |
-| 🖼️ **ScrollExpand** | A framed banner opens to full-bleed as you scroll. |
-| 🃏 **HoloCard** | A holographic developer card: hover to tilt, click to flip. |
-| 🧱 **DriftWall** | A drifting 3D wall of project tiles that each link to their repo. |
-| 📸 **Photo deck** | *Off the clock*: drag, flick or click to throw the top photo to the back; duotone-to-colour reveal, tilt, glare and a scan sweep. |
-| 🗂️ **Certificates folder** | Click to open, drag a certificate out, click to zoom in a lightbox. |
-| ✍️ **TechText** | A draggable, kickable RETL wordmark in the sign-off. |
-| ❤️ **PulseHeart** | Visitors can heart the portfolio and each project. |
-| ⭐ **Star CTA** | A live GitHub star counter and a burst of stars when you click through. |
+| 🎬 **Cinematic intro** | Cold-boot terminal, a robot eye that tracks the cursor, then a dive into the pupil while particles form the emblem. Skippable (button or <kbd>Esc</kbd>). Skipped automatically for visitors who prefer reduced motion. |
+| 🗂️ **Project showcase** | Twelve curated projects with category filters, a status badge and a detail dialog (overview, features, stack, workflow where known, limitations, links). See [Project showcase](#project-showcase). |
+| 🤖 **Mini RETL** | A floating guide that answers from the portfolio's own content. Scripted, not a live AI, with an optional server-side Gemini path. |
+| ⌨️ **Command palette** | <kbd>Ctrl/⌘</kbd>+<kbd>K</kbd> or <kbd>/</kbd>: search sections, projects, socials. Built from the page, so new projects appear automatically. |
+| 🧭 **Floating dock** | Section navigation with active-section tracking and number-key shortcuts (<kbd>1</kbd>–<kbd>8</kbd>). |
+| 🃏 **Holographic card, drift wall, photo deck, certificates folder** | Interactive showpieces, all operable by keyboard where they take input. |
+| 🗺️ **Technology Map** | Technologies grouped by role (languages, frameworks and build, workflow) and areas of interest drawn from the project categories. Select one to see the projects that use it, their status, and which other technologies are tagged together with it. All counts are computed from the project cards. |
+| 🔊 **Optional sound** | Synthesized UI sounds (no audio files). **Off until you choose it**, remembered, and controllable from the top bar. |
+| 📬 **Contact form** | Validation, honeypot, cooldown, and a `mailto:` fallback. Success is shown only when delivery is confirmed. |
+| 🔄 **GitHub sync** | Curated projects stay separate from auto-synced public repositories, which are cached, de-duplicated and rate-limit aware. |
 
-**The details**
+## Technical architecture
 
-- Scroll-progress bar, staggered reveals, drawing section rules, scroll-reactive marquee (speed, direction and skew follow your scroll), scroll-drawn timeline
-- Interactive particle network that reacts to your cursor
-- Floating **Dock** navigation instead of a sidebar, with active-section tracking
-- Project category tabs, curated featured work **plus live GitHub repository sync**
-- Working contact form with validation, honeypot, cooldown and a `mailto:` fallback
-- **Sound identity**: synthesized UI sounds (no audio files), always on and loud; a "press any key" gate unlocks audio so the intro's first sound plays.
-- **Mini RETL**: a floating companion that answers questions from the portfolio's real content (scripted, not a live AI; Gemini-ready via your own proxy, see [docs/MINI-RETL.md](docs/MINI-RETL.md)).
-- **Technology Map**, About tabs, tag chips, keyboard shortcuts (`1`–`8`, `M`, `S`, `?`), certificate lightbox navigation, custom 404.
+```text
+index.html  ──  all content (sections, project cards with data-* metadata)
+   │
+   ├─ src/main.js          reveals, filters, particles, GitHub sync, contact form, lightbox
+   ├─ src/showcase.js      status badges + project detail dialog  ◄── src/project-details.js (verified facts)
+   ├─ src/github.js        cached, rate-limit-aware GitHub fetch shared by sync and star counter
+   ├─ src/sound.js         opt-in synthesized audio + toggle
+   ├─ src/mini/            Mini RETL: UI, intent engine (knowledge.js), shared facts (facts.js)
+   ├─ src/islands.jsx      mounts React 19 components (Dock, HoloCard, DriftWall, …) into placeholders
+   └─ api/mini-retl.js     OPTIONAL Vercel function → Gemini (server-side key, grounded, rate-limited)
+```
 
-## Tech stack
+Design rules: the page is the source of truth. Features read project data from the cards in `index.html` instead of keeping a second copy, and `scripts/extract-projects.mjs` derives the server-side grounding from the same cards. React is used only for self-contained islands; heavy ones are code-split.
+
+## Technology stack
 
 | Layer | Tools |
 |---|---|
-| Build | [Vite 6](https://vitejs.dev) (no framework plugin; React uses the automatic JSX runtime) |
-| UI islands | [React 19](https://react.dev) + [React Bits](https://reactbits.dev)-style components, mounted and lazy-loaded from `src/islands.jsx` |
-| WebGL | [`ogl`](https://github.com/oframe/ogl) for ElectricLogo |
+| Build | [Vite 6](https://vitejs.dev), automatic JSX runtime (no framework plugin) |
+| UI islands | [React 19](https://react.dev), React Bits-style components in `src/components/` |
+| WebGL | [`ogl`](https://github.com/oframe/ogl) (ElectricLogo) |
 | Icons | `react-icons`, `@hugeicons/core-free-icons` |
-| Page, styles & logic | Hand-written HTML, CSS and vanilla ES modules |
-| Data | GitHub REST API (public repos and star count), FormSubmit (contact form) |
+| Page and logic | Hand-written HTML, CSS and ES modules |
+| Services | GitHub REST API (public), FormSubmit (contact), optional Gemini via your own Vercel function |
 
-The page itself is plain HTML + vanilla JS. React is used only for self-contained "islands" (Dock, ScrollExpand, HoloCard, DriftWall, Folder, LogoLoop, PulseHeart, TechText, ElectricLogo, Crosshair), and the heavy ones are code-split so they only start once they approach the viewport.
-
-## Quick start
+## Installation and setup
 
 Requires **Node.js 18+**.
 
 ```bash
 git clone https://github.com/rheillunio2-byte/RETL-Portfolio.git
 cd RETL-Portfolio
-npm install
-npm run dev
+npm ci          # or: npm install
+npm run dev     # http://localhost:5173
 ```
 
-Open the URL Vite prints (usually `http://localhost:5173`).
+## Environment variables
+
+All optional. The site works with none of them.
+
+| Variable | Where | Purpose |
+|---|---|---|
+| `VITE_MINI_RETL_ENDPOINT` | build time, **public** | URL of the Mini RETL AI endpoint, e.g. `/api/mini-retl`. Leave empty to keep Mini RETL fully local. |
+| `GEMINI_API_KEY` | server only (Vercel project settings) | Key for `api/mini-retl.js`. Never prefix with `VITE_`; it must not reach the browser. |
+| `GEMINI_MODEL` | server only | Gemini model id. Model ids are retired regularly, so check the [Gemini API docs](https://ai.google.dev/gemini-api/docs/models) and set a current one. The default in code may be outdated. |
+| `ALLOWED_ORIGINS` | server only | Extra comma-separated origins allowed to call the endpoint (same-origin is always allowed). |
+| `VITE_LIKES_ENDPOINT` | build time, public | Optional global heart counts (see `src/likes.js`). |
+
+See `.env.example`.
+
+## Available scripts
 
 | Script | What it does |
 |---|---|
-| `npm run dev` | Dev server with hot reload (also reachable on your LAN) |
-| `npm run build` | Production build into `dist/` |
-| `npm run preview` | Serve the production build locally |
+| `npm run dev` | Dev server with hot reload |
+| `npm run build` | Regenerates `api/_projects.json`, then builds to `dist/` |
+| `npm run preview` | Serves the production build |
+| `npm run check` | Repo sanity checks: referenced assets exist, GIF headers are valid, grounding file is in sync, no secrets in source |
+| `npm test` | Offline tests for the Mini RETL API function (validation, rate limit, timeouts, key handling) |
 
-## Keyboard shortcuts & easter eggs
+## Project showcase
 
-| Keys | Action |
+Projects live as `<article class="project-card">` blocks in `index.html`. Useful attributes:
+
+| Attribute | Meaning |
 |---|---|
-| <kbd>Ctrl/⌘</kbd> + <kbd>K</kbd> · <kbd>/</kbd> | Open the command palette |
-| <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↵</kbd> | Navigate / run a palette command |
-| <kbd>Esc</kbd> | Close the palette or lightbox, or skip the intro |
-| <kbd>Enter</kbd> / <kbd>Space</kbd> | Enter the portfolio from the intro |
-| <kbd>←</kbd> <kbd>→</kbd> | Cycle the photo deck |
-| ↑ ↑ ↓ ↓ ← → ← → <kbd>B</kbd> <kbd>A</kbd> | Something is hiding… (or run **Run debug mode** from the palette) |
+| `data-domains="ai security …"` | Categories for the filters: `ai`, `security`, `devtools`, `productivity`, `edu`, `ph` (a project can have several) |
+| `data-live="https://…"` | A live demo URL. **Only cards with this attribute show a "Live" badge.** |
+| `data-status="in-development"` | Optional override: `live`, `in-development`, `prototype`, `archived`. Cards with none of these show a neutral "On GitHub" badge instead of guessing. |
+| `data-norepo="true"` | No public repository to link |
 
-## Project structure
+The detail dialog combines the card with `src/project-details.js` (features, workflow, limitations). That file contains **only facts already published on the portfolio or the project's own page**; if a fact isn't known the block is omitted or marked "not documented". Tile images in the dialog are labelled as artwork, not screenshots.
 
-```text
-RETL-Portfolio/
-├── index.html              # All page content (sections, projects, timeline, photo deck, star CTA)
-├── logo.svg                # Brand icon
-├── vite.config.js
-├── public/                 # Served as-is
-│   ├── brand/              # Wordmark + emblem (tight + mask versions)
-│   ├── art/                # Hero card faces, project tiles, banner, photo-deck images
-│   └── certs/              # Certificates (full-size + folder cards)
-└── src/
-    ├── main.js             # Reveals, filters, particles, scroll flow, GitHub sync, contact form
-    ├── extras.js / .css    # Command palette, hero spotlight, clock, marquee, easter egg
-    ├── frames.js / .css    # Photo deck ("Off the clock")
-    ├── star.js / .css      # "Star the repo" CTA
-    ├── intro.js / boot.css # Cinematic intro (copy, timing and look)
-    ├── boot-logo.js        # Particles that form the RETL emblem on exit
-    ├── islands.jsx         # Mounts the React components into placeholders in index.html
-    ├── likes.js            # Heart counts (localStorage, optional global endpoint)
-    ├── style.css           # Global design system and section styles
-    └── components/         # Dock, ScrollExpand, HoloCard, DriftWall, Folder, LogoLoop,
-                            # PulseHeart, TechText, ElectricLogo, Crosshair (+ CSS)
-```
+## Mini RETL architecture
 
-## Make it yours
+1. **Local engine (default).** `src/mini/knowledge.js` scores the visitor's question against intents (about, skills, projects, research, achievements, contact, sound, stats, …), reading project data **live from the page** so it can't drift from the cards. It never calls a network.
+2. **Honest fallback.** Low-confidence questions get a clear "I don't know" with the contact email, not a guess.
+3. **Optional AI path.** Only if `VITE_MINI_RETL_ENDPOINT` is set *and* the local engine isn't confident, the browser POSTs `{ message, history }` to `api/mini-retl.js`. That function holds the key, builds its own grounding from `src/mini/facts.js` and `api/_projects.json`, validates input, enforces a per-IP rate limit and an 8 s timeout, and returns a short reply. **Any failure silently falls back to the local answer.**
+4. Facts shared by both paths live in `src/mini/facts.js`.
 
-Fork it and swap in your own details. These are the places to touch:
+Mini RETL does not pretend to be a live AI unless that endpoint is configured. Details: [docs/MINI-RETL.md](docs/MINI-RETL.md).
 
-| I want to change… | Edit |
-|---|---|
-| Name, bio, sections, projects, timeline, socials | `index.html` |
-| **GitHub username** (live repo sync, star count) | `src/main.js` (`fetch(".../users/<you>/repos")` and `known`), `src/star.js` (`REPO`), `src/islands.jsx` (`REPOS`) |
-| Intro wording and timing | `INTRO_COPY`, `BOOT_LINES`, `OPEN` / `LOOK` at the top of `src/intro.js` |
-| Crosshair look in the intro | `INTRO_CROSSHAIR` in `src/intro.js` |
-| Colours and fonts | CSS variables at the top of `src/style.css` (`--bg`, `--purple`, `--font`, `--mono`) |
-| Project tiles on the drift wall | `public/art/tile-<slug>.jpg` (600×400) and the list in `src/islands.jsx` |
-| Photo deck | The two `<figure class="frame">` blocks in `index.html` + files in `public/art/` |
-| Certificates | Drop images in `public/certs/`, add to the `Folder` items in `src/islands.jsx` and a card in `index.html` |
-| Logo / favicon | `public/brand/`, `public/favicon.png`, `logo.svg` |
-| Palette entries | `gatherItems()` in `src/extras.js` |
+## API integrations
 
-### Contact form
+- **GitHub REST API** (no token): public repositories and star count, through `src/github.js`: 10-minute session cache, stale-cache fallback, explicit rate-limit message, only this account's non-fork public repos are shown, duplicates of curated cards are removed, and no number is displayed unless GitHub returned it.
+- **FormSubmit** (contact): the first submission triggers an activation email that must be confirmed once. The form reports success **only** when the response says `success: "true"`; anything else shows "NOT sent" with a prefilled `mailto:` link. *Delivery to the real inbox has not been verified from this repository's test environment.*
+- **Gemini** (optional, server-side): see above. *Not exercised against the live API during development; the function is covered by offline tests with a mocked upstream.*
 
-The form posts to [FormSubmit](https://formsubmit.co) and lands in the inbox configured in `src/main.js` (`EMAIL`).
-**One-time setup:** the first submission triggers an activation email. Click *Activate* once and every later message is delivered. If the request fails, visitors get a prefilled `mailto:` fallback; a hidden honeypot, validation and a 45 s cooldown limit spam.
+## Deployment
 
-### Hearts
+Static Vite site, plus an optional serverless function.
 
-Likes are remembered per visitor in `localStorage` (`src/likes.js`). For **global** counts, deploy any endpoint that answers `GET ?id=<id>` → `{ "count": n }` and `POST { id, delta }` → `{ "count": n }`, then set `VITE_LIKES_ENDPOINT` in a `.env` file.
+- **Vercel (recommended):** import the repo, build command `npm run build`, output `dist`. `api/mini-retl.js` is deployed automatically as a function. Add `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`) in the project's environment settings and set `VITE_MINI_RETL_ENDPOINT=/api/mini-retl` to enable AI answers.
+- **Netlify / Cloudflare Pages / GitHub Pages:** the static site works; the function in `api/` is Vercel-specific. GitHub project pages need root-absolute asset paths (`/art/…`) made base-aware first.
+- Canonical URL, Open Graph and sitemap currently point to `https://retl-portfolio.vercel.app`. Change them in `index.html` and `public/sitemap.xml` if you deploy elsewhere.
+- CI (`.github/workflows/ci.yml`) runs install, `check`, `test` and `build` on every push and PR.
 
-### Star CTA
+## Performance and accessibility
 
-`src/star.js` reads `stargazers_count` from the GitHub API (cached for 10 minutes per session). If the repo is private, not yet public, or rate-limited, the count quietly hides and the button still works.
+- Heavy React/WebGL islands are code-split and mounted near the viewport; images are lazy-loaded; the background canvas and cursor loops pause while the tab is hidden.
+- `prefers-reduced-motion` is honoured: intro bypassed, ambient canvas hidden, animations and transitions collapsed, sound starts off.
+- Keyboard: skip link, visible focus rings, palette, dock, filters (with `aria-pressed` and a live result count), photo deck, lightbox and the project dialog (native `<dialog>`, focus trapped, <kbd>Esc</kbd> closes and restores focus).
+- Sound is never autoplayed; choice is explicit and remembered.
+- Photos in `public/art` and `public/certs` are RETL's personal content and were intentionally **not** recompressed.
 
-## Deploy
+## Known limitations
 
-It's a static Vite site, so any static host works.
+- **Live status is owner-declared.** "Live" means a demo URL is provided on the card; deployments were not independently verified from the build environment.
+- The Technology Map's relationships come from the tags on the cards, so they are only as detailed as those tags (for example Python and Git have few or no co-tags). The About section presents skills through projects; there are no skill percentages.
+- Only PhishLens has a documented problem/solution; other projects show overview, features and stack. Memora, Barangay-Flow, SakaySense and OPTIVEX are **not** on the site, so there are no case studies for them.
+- No Lighthouse, screen-reader or Safari/Firefox testing has been done; automated browser checks ran in headless Chromium only.
+- The Mini RETL rate limiter is in-memory per function instance (best effort).
+- React is part of the main bundle because the dock mounts immediately; the build prints a harmless dynamic-import notice for it.
+- Visitor hearts are per-browser unless `VITE_LIKES_ENDPOINT` is set.
 
-- **Vercel / Netlify / Cloudflare Pages** (recommended): import the repo, build command `npm run build`, output directory `dist`. Zero config.
-- **GitHub Pages**: works as a *user/organisation site* (`<user>.github.io`) or on a custom domain. Several assets are referenced with root-absolute paths (`/art/…`, `/brand/…`), so a *project site* served from `/RETL-Portfolio/` needs those paths made base-aware first.
+## Roadmap
 
-## Accessibility & performance
+- Verify live demos and fill `data-status` for each project.
+- Real screenshots of each project's running app for its detail dialog.
+- Shared-store rate limiting for the Mini RETL function.
+- Long-form case studies for flagship projects once their details are written up.
+- Lighthouse and assistive-technology audit.
 
-- Respects `prefers-reduced-motion`: the intro is skipped and the heavy animation is toned down or disabled
-- Keyboard-friendly: palette, photo deck, dock, lightbox and intro are all operable without a mouse; dialogs manage focus and close with <kbd>Esc</kbd>
-- Semantic landmarks, labelled controls and descriptive alt text
-- Heavy WebGL / canvas islands are code-split and lazy-mounted near the viewport; images are lazy-loaded and web-optimised
-- Fully responsive, with desktop-only pointer effects disabled on touch devices
+## Contributing and license
 
-## Contributing
+Read **[CONTRIBUTING.md](CONTRIBUTING.md)** first; it explains what not to send (personal content belongs to RETL). Changes are tracked in [CHANGELOG.md](CHANGELOG.md).
 
-Bug reports, fixes, accessibility improvements and ideas are very welcome. Please read **[CONTRIBUTING.md](CONTRIBUTING.md)** first. It also explains what *not* to send (the personal content is mine).
-
-## License & credits
-
-- **Code:** you're welcome to read it, learn from it and take inspiration. If you build on it, please credit the project and link back.
+- **Code:** MIT, see [LICENSE](LICENSE). If you build on it, please credit the project.
 - **Personal content** (photos, certificates, logo and brand art, bio and copy) belongs to RETL and is not licensed for reuse.
-- Component patterns are inspired by [React Bits](https://reactbits.dev). Fonts: [Manrope](https://fonts.google.com/specimen/Manrope) and [DM Mono](https://fonts.google.com/specimen/DM+Mono) via Google Fonts.
+- Component patterns inspired by [React Bits](https://reactbits.dev). Fonts: Manrope and DM Mono (SIL OFL). The header GIFs are generated by `docs/assets/src/make_headers.py`.
 
 ## Connect
 
-**Rheil Evans Lunio (RETL)**: Computer Science student & developer, Cagayan de Oro, Philippines
-
-[GitHub](https://github.com/rheillunio2-byte) · [LinkedIn](https://www.linkedin.com/in/rheil-evans-lunio-039560423/) · [Instagram](https://www.instagram.com/i_onre/) · [TikTok](https://www.tiktok.com/@i_onremf) · [Facebook](https://www.facebook.com/rheil.evans) · [rheillunio2@gmail.com](mailto:rheillunio2@gmail.com)
-
-<div align="center">
-
-**If you made it this far, a ⭐ would mean a lot.**
-[Star the repo](https://github.com/rheillunio2-byte/RETL-Portfolio)
-
-</div>
+**Rheil Evans Lunio (RETL)**: [GitHub](https://github.com/rheillunio2-byte) · [LinkedIn](https://www.linkedin.com/in/rheil-evans-lunio-039560423/) · [Instagram](https://www.instagram.com/i_onre/) · [TikTok](https://www.tiktok.com/@i_onremf) · [Facebook](https://www.facebook.com/rheil.evans) · [rheillunio2@gmail.com](mailto:rheillunio2@gmail.com)

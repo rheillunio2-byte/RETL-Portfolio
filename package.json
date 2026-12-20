@@ -1,15 +1,18 @@
 {
   "name": "retl-portfolio",
   "private": true,
-  "version": "3.0.0",
+  "version": "4.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
+    "prebuild": "node scripts/extract-projects.mjs",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/test-api.mjs"
   },
   "dependencies": {
-    "@hugeicons/core-free-icons": "latest",
+    "@hugeicons/core-free-icons": "^4.4.0",
     "ogl": "^1.0.11",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -17,5 +20,8 @@
   },
   "devDependencies": {
     "vite": "^6.1.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
