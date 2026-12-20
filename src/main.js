@@ -5,8 +5,11 @@ import "./star.js";
 import { whenAudioReady } from "./sound.js";   // v3: always-on sound; a "press any key" gate unlocks audio
 import "./mini/mini-retl.js";               // v3: Mini RETL companion
 import "./polish.js";                       // v3: project tags, about tabs, research + certificate details
+import "./v4.css";
+import "./showcase.js";
 import "./tech.js";                         // v3: Technology Map
 import "./shortcuts.js";                    // v3: keyboard shortcuts
+import { ghJSON, OWNER, isOwnRepoUrl } from "./github.js";
 const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 $("#year").textContent = new Date().getFullYear();
@@ -51,21 +54,25 @@ const sectionObserver = new IntersectionObserver(entries => {
 }, { rootMargin: "-35% 0px -55% 0px" });
 sections.forEach(section => sectionObserver.observe(section));
 
-// Project filters with animated reflow
+// Project category filters (a project can belong to several categories: data-domains on the card)
+const FILTER_LABELS = { ai: "AI & ML", security: "Cybersecurity", devtools: "Developer Tools", productivity: "Productivity", edu: "Education & Research", ph: "Philippine-focused" };
+const domainsOf = card => (card.dataset.domains || "").split(/\s+/).filter(Boolean);
+const filterStatus = $("#filter-status");
 $$(".filter").forEach(button => button.addEventListener("click", () => {
-  $$(".filter").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+  $$(".filter").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
   button.classList.add("active");
-  button.setAttribute("aria-selected", "true");
+  button.setAttribute("aria-pressed", "true");
   const filter = button.dataset.filter;
+  let shown = 0;
   $$(".project-card").forEach((card, i) => {
-    const show = filter === "all" || card.dataset.category === filter;
+    const show = filter === "all" || domainsOf(card).includes(filter);
     if (show) {
+      shown++;
       card.classList.remove("filtered-out");
-      card.style.animation = "none";
-      card.offsetHeight;
-      card.style.animation = `cardIn .45s ${i * .045}s both`;
+      if (!reduceMotion) { card.style.animation = "none"; card.offsetHeight; card.style.animation = `cardIn .45s ${i * .045}s both`; }
     } else card.classList.add("filtered-out");
   });
+  if (filterStatus) filterStatus.textContent = filter === "all" ? "" : `Showing ${shown} ${shown === 1 ? "project" : "projects"} in ${FILTER_LABELS[filter]}`;
 }));
 
 // Pointer effects (desktop only) — eased follow + event delegation
@@ -78,8 +85,10 @@ if (window.matchMedia("(pointer:fine)").matches && !reduceMotion) {
     d.x += (mouse.x - d.x) * .42; d.y += (mouse.y - d.y) * .42;
     glow.style.transform = `translate(${g.x}px,${g.y}px) translate(-50%,-50%)`;
     dot.style.transform = `translate(${d.x}px,${d.y}px) translate(-50%,-50%)`;
-    requestAnimationFrame(follow);
+    if (!document.hidden) requestAnimationFrame(follow); else followIdle = true;
   };
+  let followIdle = false;
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && followIdle) { followIdle = false; requestAnimationFrame(follow); } });
   glow.style.left = glow.style.top = dot.style.left = dot.style.top = "0px";
   follow();
   const interactive = "a,button,[role=button],.holo-card,.tech-text";
@@ -148,10 +157,13 @@ function draw() {
       if(dist<115){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(151,104,224,${.075*(1-dist/115)})`;ctx.lineWidth=.6;ctx.stroke();}
     }
   });
-  raf = requestAnimationFrame(draw);
+  if (!reduceMotion && !document.hidden) raf = requestAnimationFrame(draw);
+  else raf = 0;
 }
 resize(); draw();
 window.addEventListener("resize", () => { cancelAnimationFrame(raf); resize(); draw(); });
+// stop burning CPU while the tab is in the background
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !raf && !reduceMotion) raf = requestAnimationFrame(draw); });
 
 // Subtle card tilt
 if (window.matchMedia("(pointer:fine)").matches) {
@@ -169,27 +181,35 @@ const backTop = $(".back-top");
 window.addEventListener("scroll",()=>backTop.classList.toggle("show",window.scrollY>650),{passive:true});
 backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 
-// Fetch public repositories live; curated work remains visible if the API is unavailable.
-const known = new Set(["Prompt-Pilot","SmartFileOrganizerPro","Commit-Quest","DayForm","CodeGuard-AI","SafeRoutePH","Logic-Lab","APIHub","Calcora","Bug-Hunter-Simulator-GLITCHWILD"]);
+// Fetch public repositories live; curated work stays visible (and separate) if the API is unavailable.
+// "Known" repos are read from the curated cards, so a repo can never appear twice.
 const extra = $("#extra-repos"), status = $("#github-status");
 const escapeHTML = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-fetch("https://api.github.com/users/rheillunio2-byte/repos?per_page=100&sort=updated")
-  .then(r=>{if(!r.ok)throw new Error("GitHub API unavailable");return r.json();})
-  .then(repos=>{
-    const publicRepos=repos.filter(r=>!r.fork);
-    $("#repo-count").innerHTML=`${publicRepos.length}<span>+</span>`;
-    const items=publicRepos.filter(r=>!known.has(r.name)).slice(0,6);
-    status.textContent=`${publicRepos.length} public repositories found · synced from GitHub`;
-    if(!items.length)return;
-    extra.innerHTML=`<div class="extra-heading"><span>MORE FROM THE REPOSITORY</span><span>LIVE SYNC ↗</span></div><div class="extra-grid">${items.map(r=>`
-      <a class="extra-card" href="${escapeHTML(r.html_url)}" target="_blank" rel="noreferrer">
-        <span class="extra-language">${escapeHTML(r.language || "PROJECT")}</span>
-        <strong>${escapeHTML(r.name.replaceAll("-"," "))}</strong>
-        <p>${escapeHTML(r.description || "An experiment, tool, or project in the RETL workspace.")}</p>
-        <span class="extra-meta">★ ${r.stargazers_count} <span>↗</span></span>
-      </a>`).join("")}</div>`;
-  })
-  .catch(()=>{status.textContent="Showing selected projects · visit GitHub for the complete and latest repository list.";});
+const repoName = href => { try { return new URL(href).pathname.split("/").filter(Boolean)[1]?.toLowerCase() || ""; } catch { return ""; } };
+const known = new Set($$(".project-card .project-link").map(a => repoName(a.href)).filter(Boolean));
+known.add("retl-portfolio");   // this site's own source has its own call-to-action
+(async () => {
+  const { data, error, stale } = await ghJSON(`https://api.github.com/users/${OWNER}/repos?per_page=100&sort=updated&type=owner`);
+  if (!Array.isArray(data)) {
+    status.textContent = error === "rate-limit"
+      ? "GitHub's rate limit was reached. Showing the curated projects; try again in a little while."
+      : "Showing curated projects. GitHub couldn't be reached, so the live repository list is unavailable.";
+    return;
+  }
+  // only public, non-fork repositories that really belong to this account, de-duplicated by name
+  const seen = new Set();
+  const repos = data.filter(r => r && !r.fork && !r.private && isOwnRepoUrl(r.html_url) && !seen.has(r.name.toLowerCase()) && seen.add(r.name.toLowerCase()));
+  status.textContent = `${repos.length} public repositories synced from GitHub${stale ? " (cached copy)" : ""}.`;
+  const items = repos.filter(r => !known.has(r.name.toLowerCase())).slice(0, 6);
+  if (!items.length) return;
+  extra.innerHTML = `<div class="extra-heading"><span>MORE FROM GITHUB (AUTO-SYNCED, NOT CURATED)</span><span>LIVE SYNC ↗</span></div><div class="extra-grid">${items.map(r=>`
+    <a class="extra-card" href="${escapeHTML(r.html_url)}" target="_blank" rel="noreferrer noopener">
+      <span class="extra-language">${escapeHTML(r.language || "PROJECT")}</span>
+      <strong>${escapeHTML(r.name.replaceAll("-"," "))}</strong>
+      <p>${escapeHTML(r.description || "A public repository in the RETL workspace.")}</p>
+      <span class="extra-meta">${Number.isFinite(r.stargazers_count) ? `★ ${r.stargazers_count} ` : ""}<span>↗</span></span>
+    </a>`).join("")}</div>`;
+})();
 
 
 // ---------- v2.1 motion layer ----------
@@ -229,6 +249,11 @@ const countUp = el => {
   };
   requestAnimationFrame(step);
 };
+// counters that describe the page are derived from it, never hard-coded
+{ const n = $$(".project-card").length, live = $$(".project-card[data-live]").length;
+  const a = $("#stat-projects"), b = $("#stat-live");
+  if (a) { a.dataset.count = n; a.firstChild.nodeValue = String(n); }
+  if (b) { b.dataset.count = live; b.firstChild.nodeValue = String(live); } }
 const motionObserver = new IntersectionObserver(entries => entries.forEach(e => {
   if (!e.isIntersecting) return;
   motionObserver.unobserve(e.target);
@@ -288,6 +313,15 @@ if (lightbox) {
   });
   document.addEventListener("keydown", e => {
     if (lightbox.hidden) return;
+    if (e.key === "Tab") {                                   // keep focus inside the dialog
+      const f = [...lightbox.querySelectorAll("button:not([hidden])")];
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!lightbox.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      return;
+    }
     if (e.key === "Escape") closeLb();
     else if (e.key === "ArrowLeft") show(index - 1);
     else if (e.key === "ArrowRight") show(index + 1);
@@ -324,7 +358,8 @@ if (contactForm) {
         body: JSON.stringify({ name, email, topic, message, _subject: `Portfolio · ${topic} from ${name}`, _template: "table", _captcha: "false" })
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) === "false") throw new Error(data.message || "Request failed");
+      // only an explicit success from FormSubmit counts; an empty/unknown body (or an un-activated form) is a failure
+      if (!res.ok || String(data.success) !== "true") throw new Error(data.message || "Delivery not confirmed");
       try { localStorage.setItem(KEY, String(Date.now())); } catch { /* ignore */ }
       contactForm.reset(); counter.textContent = "0 / 1000";
       contactForm.classList.add("is-sent");
@@ -336,7 +371,7 @@ if (contactForm) {
       link.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Portfolio · ${topic} from ${name}`)}&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`;
       link.textContent = "open your email app instead →";
       const wrap = document.createElement("span");
-      wrap.append("Couldn't send automatically — ", link);
+      wrap.append("Your message was NOT sent — ", link);
       say(wrap, "error");
     } finally {
       sendBtn.disabled = false; contactForm.classList.remove("is-sending");

@@ -30,6 +30,8 @@ export function readProjects(root = document) {
       noRepo: card.dataset.norepo === "true",              // the card's link is the live site, no public repo link known
       featured: card.classList.contains("featured"),
       category: card.dataset.category || "",
+      domains: (card.dataset.domains || "").split(/\s+/).filter(Boolean),
+      status: card.dataset.status || (card.dataset.live ? "live" : ""),   // "live" only where an owner-supplied demo URL exists
       aliases: [key, ...(ALIASES[key] || []).map(squash)]
     };
   }).filter(p => p.name);

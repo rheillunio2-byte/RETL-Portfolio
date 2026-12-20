@@ -56,7 +56,7 @@ projects.forEach(p => {
 const pad = n => String(n).padStart(2, "0");
 $$(".filter").forEach(btn => {
   const f = btn.dataset.filter;
-  const n = f === "all" ? projects.length : projects.filter(p => p.category === f).length;
+  const n = f === "all" ? projects.length : projects.filter(p => p.domains.includes(f)).length;
   let span = $("span", btn);
   if (!span) { span = el("span"); btn.appendChild(span); }
   span.textContent = pad(n);

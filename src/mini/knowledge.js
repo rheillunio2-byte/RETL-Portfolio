@@ -12,49 +12,8 @@
 
 import { readProjects as readProjectsRaw } from "../projects.js";
 
-const EMAIL = "rheillunio2@gmail.com";
-const GITHUB = "https://github.com/rheillunio2-byte";
-const REPO = "https://github.com/rheillunio2-byte/RETL-Portfolio";
-
-export const PROFILE = {
-  name: "Rheil Evans T. Lunio",
-  handle: "RETL",
-  school: "University of Science and Technology of Southern Philippines (USTP)",
-  city: "Cagayan de Oro, Philippines",
-  tagline: "Building ideas into real things.",
-  languages: ["Python", "JavaScript", "TypeScript", "HTML", "CSS"],
-  tools: ["React", "Vite", "Git", "GitHub", "VS Code"],
-  interests: ["AI-assisted development", "Web applications", "Cybersecurity", "Data analysis", "Research"],
-  beyond: [
-    ["Leadership", "guiding teams and initiatives"],
-    ["Public speaking", "explaining ideas with clarity"],
-    ["Broadcasting", "comfortable on air and on stage"],
-    ["Creative work", "design, media, and storytelling"]
-  ],
-  socials: [
-    ["GitHub", GITHUB],
-    ["LinkedIn", "https://www.linkedin.com/in/rheil-evans-lunio-039560423/"],
-    ["Facebook", "https://www.facebook.com/rheil.evans"],
-    ["Instagram", "https://www.instagram.com/i_onre/"],
-    ["TikTok", "https://www.tiktok.com/@i_onremf"]
-  ]
-};
-
-export const RESEARCH = {
-  title: "Modeling Blood Pressure Transitions Using an Integrated Multistate Markov Chain–Logistic Model with a Web-Based Application",
-  year: "2026",
-  url: "https://www.researchgate.net/publication/406513523_Modeling_Blood_Pressure_Transitions_Using_an_Integrated_Multistate_Markov_Chain-Logistic_Model_with_a_Web-Based_Application_Basis_for_Hypertension_Prevention_Programs",
-  summary: "It combines multistate Markov chain and logistic modeling to study how blood pressure states change over time, supported by a web-based application. The work explores how statistical modeling can inform hypertension prevention programs."
-};
-
-export const ACHIEVEMENTS = [
-  { id: "devfest", match: /dev\s?fest/, title: "DevFest 2026 · Cagayan de Oro", date: "Nov 21, 2026", code: "RNCC-ZVA3",
-    text: "a Certificate of Participation from Google Developer Group Cagayan de Oro for taking part in the full-day DevFest, focused on learning and building with Google technologies in the Agentic Era." },
-  { id: "io", match: /google\s?i\/?o|i\/o|io extended/, title: "Google I/O Extended 2026 · Cagayan de Oro", date: "Sep 5, 2026", code: "84M4-2U68",
-    text: "a Certificate of Recognition for active participation at COM-AVR, USTP CDO, presented by Google Developer Group Cagayan de Oro." },
-  { id: "tesda", match: /tesda|nc\s?ii|national cert|computer systems servicing/, title: "TESDA National Certificate II · Computer Systems Servicing", date: "", code: "",
-    text: "a technical foundation in computer hardware, systems and troubleshooting." }
-];
+import { EMAIL, GITHUB, REPO, PROFILE, RESEARCH, ACHIEVEMENTS } from "./facts.js";
+export { PROFILE, RESEARCH, ACHIEVEMENTS };
 
 /** what each technology on the toolkit list is tied to besides project cards (all from the README / site copy) */
 export const PORTFOLIO_NOTES = {
@@ -123,6 +82,12 @@ const linkAct = (label, href) => ({ label, href });
 /* ---------------------------------------------------------------- */
 const DEFAULT_CHIPS = ["Who is RETL?", "What projects has he built?", "Tell me about PromptPilot", "What research has he published?", "What are his achievements?", "How can I contact him?"];
 
+const DOMAIN_NAMES = { ai: "AI & ML", security: "Cybersecurity", devtools: "Developer Tools", productivity: "Productivity", edu: "Education & Research", ph: "Philippine-focused" };
+/** which project category (if any) a question is about */
+const domainKey = q => /\b(productivity|organi[sz]e\w*|planner|planning)\b/.test(q) ? "productivity"
+  : /\b(developer tools?|dev tools?|devtools|tools? for developers)\b/.test(q) ? "devtools"
+  : /\b(education\w*|learning|students?|teach\w*|study|school projects?)\b/.test(q) && /\b(projects?|tools?|apps?)\b/.test(q) ? "edu"
+  : /\b(philippines?|filipino|pinoy|local|disaster|evacuat\w*|typhoon|flood\w*)\b/.test(q) && /\b(projects?|tools?|apps?|solutions?)\b/.test(q) ? "ph" : "";
 const reply = (topic, text, extra = {}) => ({ topic, text, confident: true, mood: "happy", ...extra });
 
 function projectDetail(p, ctx) {
@@ -136,6 +101,7 @@ function projectDetail(p, ctx) {
   const acts = [];
   if (p.live) acts.push(linkAct(`Open live demo ↗`, p.live));
   if (!p.noRepo) acts.push(linkAct(`${p.name} repo ↗`, p.href));
+  acts.push({ label: "Open details", project: p.key });
   acts.push(goAct("projects", "See it in Projects"));
   return reply("project", `${pick(openers, hash(p.name))} ${p.desc}${tagLine}${feat}${extra}${p.live ? " It has a live demo." : ""}`, { mood: "happy", chips, actions: acts });
 }
@@ -187,10 +153,11 @@ const INTENTS = [
       let t = ""; try { t = new Intl.DateTimeFormat("en-PH", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Manila" }).format(new Date()); } catch { /* ignore */ }
       return reply("location", `RETL is based in ${PROFILE.city}.${t ? ` It's ${t} there right now (Philippine Time).` : ""} There's a live clock in the hero if you want to peek.`, { chips: ["How can I contact him?", "Is he open to opportunities?"] });
     } },
-  { id: "stats", test: q => /\b(how many (repos|repositories|projects|stars)|repo count|stars|stats|numbers)\b/.test(q) ? 7 : 0,
-    run: () => {
-      const repos = document.querySelector("#repo-count")?.textContent.replace(/\s/g, "") || "30+";
-      return reply("stats", `The portfolio shows ${repos} public repositories (synced live from GitHub when available), 18 starred repositories, and 1 research publication. The curated Projects section highlights ${document.querySelectorAll(".project-card").length} of them.`, { actions: [linkAct("Browse all repos ↗", `${GITHUB}?tab=repositories`)], chips: ["What projects has he built?"] });
+  { id: "stats", test: q => /\b(how many (repos|repositories|projects|stars|demos)|repo count|stats|numbers)\b/.test(q) ? 7 : 0,
+    run: (q, ctx) => {
+      const n = ctx.projects.length, live = ctx.projects.filter(p => p.live).length;
+      const synced = document.querySelector("#github-status")?.textContent.match(/^(\d+) public repositories/)?.[1];
+      return reply("stats", `The Projects section features ${n} curated projects, ${live} of them with a linked live demo, plus 1 published research paper.${synced ? ` GitHub sync currently reports ${synced} public repositories.` : " The total repository count needs the GitHub sync, which isn't available right now, so I won't guess it."}`, { actions: [linkAct("Browse all repos ↗", `${GITHUB}?tab=repositories`)], chips: ["What projects has he built?", "Which projects are live?"] });
     } },
 
   /* ---------- work ---------- */
@@ -237,6 +204,25 @@ const INTENTS = [
       return reply("live", L.length ? `${L.length} projects have a live demo you can try right now: ${list(L.map(p => p.name))}. Look for the green LIVE tag on the cards.` : "I don't see any live demos listed right now.", {
         chips: L.slice(0, 3).map(projectChip), actions: [goAct("projects"), ...L.slice(0, 2).map(p => linkAct(`${p.name} live ↗`, p.live))] });
     } },
+  /* ---------- categories (from the data-domains on each card) ---------- */
+  { id: "categories", test: q => /\b(categor(y|ies)|kinds? of (projects?|work|apps?)|types? of (projects?|work|apps?)|what areas?|areas? of work)\b/.test(q) ? 9 : 0,
+    run: (q, ctx) => {
+      const rows = Object.entries(DOMAIN_NAMES).map(([key, name]) => [key, name, ctx.projects.filter(p => p.domains.includes(key))]).filter(r => r[2].length);
+      return reply("categories", `The project wall groups work into: ${rows.map(([, n, ps]) => `${n} (${ps.length})`).join(", ")}. A project can sit in more than one. Use the filter tabs, or ask me about any of them.`, { actions: [goAct("projects"), { label: "Filter: " + rows[0][1], filter: rows[0][0] }], chips: ["Which projects are about productivity?", "Any projects for students or learning?", "Any cybersecurity projects?"] });
+    } },
+  { id: "domain", test: q => domainKey(q) && !/\b(security|secure|cyber\w*|phishing)\b/.test(q) ? 8 : 0,
+    run: (q, ctx) => {
+      const key = domainKey(q), ps = ctx.projects.filter(p => p.domains.includes(key)), name = DOMAIN_NAMES[key];
+      return reply("domain", ps.length ? `${name}: ${ps.map(p => `${p.name} (${lc1(p.desc).replace(/\.$/, "")})`).join("; ")}.` : `I don't see a highlighted project in ${name}.`,
+        { chips: ps.slice(0, 3).map(projectChip), actions: [{ label: `Filter the wall: ${name}`, filter: key }, goAct("projects")] });
+    } },
+  { id: "status", test: q => /\b(in development|in progress|prototypes?|archived|still maintained|maintained|work in progress|wip|status|finished|completed)\b/.test(q) ? 8 : 0,
+    run: (q, ctx) => {
+      const live = ctx.projects.filter(p => p.live), other = ctx.projects.filter(p => p.status && p.status !== "live");
+      return reply("status", `${live.length} projects have a live demo link (${list(live.map(p => p.name))}). ${other.length ? `Others are marked ${list(other.map(p => `${p.name}: ${p.status.replace("-", " ")}`))}.` : "The other projects don't carry a development-status label on this portfolio yet, so I won't guess whether they're prototypes or in progress. Their repositories are the best source."}`, { chips: live.slice(0, 3).map(projectChip), actions: [goAct("projects")] });
+    } },
+  { id: "details-how", test: (q, ctx) => /\b(how (do|can) i (see|view|open|read|get)|where (can|do) i (see|find)|is there)\b.*\b(details?|more info|limitations?|features?|stack)\b/.test(q) ? 8 : 0,
+    run: () => reply("details-how", "Every project card has a \"Details →\" button. It opens a panel with the overview, key features, tech stack, status, known limitations and links to the repo and live demo. Ask me about a project by name and I'll offer to open it for you.", { actions: [goAct("projects")], chips: ["Tell me about PhishLens", "Which projects are live?"] }) },
   { id: "games", test: q => /\b(games?|gamif\w*|playable|gaming)\b/.test(q) ? 8 : 0,
     run: (q, ctx) => {
       const g = ctx.projects.filter(p => p.tags.some(t => /GAME/i.test(t)));
@@ -263,7 +249,7 @@ const INTENTS = [
   { id: "journey", test: q => /\b(journey|timeline|milestones?|his story|how did he start|origin story|career path)\b/.test(q) ? 8 : 0,
     run: () => reply("journey", "The Journey timeline walks through: TESDA NC II in Computer Systems Servicing, Computer Science at USTP, the published research, and Google community events (I/O Extended in Sep 2026, DevFest in Nov 2026).", { chips: ["Tell me about DevFest", "What research has he published?"], actions: [goAct("journey")] }) },
   { id: "features", test: q => /\b(what can i do|features?|things to do|interactive|what('?s)? (on|in) (this|the) (site|page|portfolio)|how do i (use|explore))\b/.test(q) ? 8 : 0,
-    run: () => reply("features", "Things to poke at:\n• Technology Map: pick a tech, see its projects\n• Project tags, LIVE badges, and ✦ buttons that ask me about a card\n• Heart a project you like\n• Certificate folder with copyable verification codes\n• Ctrl/⌘ K command palette and number-key shortcuts\n• Sound effects on every click, glitch and hello\n• And a secret or two", { chips: ["What are the keyboard shortcuts?", "What is the Technology Map?"], mood: "wink" }) },
+    run: () => reply("features", "Things to poke at:\n• Technology Map: pick a tech, see its projects\n• Project tags, LIVE badges, and ✦ buttons that ask me about a card\n• Heart a project you like\n• Certificate folder with copyable verification codes\n• Ctrl/⌘ K command palette and number-key shortcuts\n• An optional sound toggle in the top bar (off by default)\n• And a secret or two", { chips: ["What are the keyboard shortcuts?", "What is the Technology Map?"], mood: "wink" }) },
   { id: "motto", test: q => /\b(motto|tagline|slogan|catchphrase|headline)\b/.test(q) ? 8 : 0,
     run: () => reply("motto", `The hero headline reads "${PROFILE.tagline}" and the site's line is "Turning ideas into projects."`, { chips: ["Who is RETL?"] }) },
   { id: "surprise", test: q => /\b(surprise me|random|pick (one|something) for me|impress me|something cool|show me something)\b/.test(q) ? 9 : 0,
@@ -333,7 +319,7 @@ const INTENTS = [
     run: () => reply("shortcuts", "Try these:\n• Ctrl/⌘ + K or / opens the command palette\n• 1 to 8 jump between sections\n• M toggles me\n• ? shows all shortcuts\n\nAs for secrets, there's at least one involving a very famous video-game cheat code. 😉", {
       mood: "wink", actions: [{ label: "Show shortcuts", event: "shortcuts" }] }) },
   { id: "sound", test: q => /\b(sound|audio|music|mute|volume|noise|silent|speakers?|loud)\b/.test(q) ? 8 : 0,
-    run: () => reply("sound", "The sound effects are always on: soft electronic clicks, the intro glitches, my little chimes. There's no mute switch, so lower your device volume if it's too much. 😄", { mood: "wink" }) }
+    run: () => reply("sound", "Sound is optional. It stays off unless you choose \"Enter with sound\" on the intro or press the sound button in the top bar, and the site remembers your choice. It never autoplays, and visitors who prefer reduced motion start silent.", { mood: "wink" }) }
 ];
 
 /* ---------------------------------------------------------------- */
@@ -356,7 +342,7 @@ const POOL = [
   "What's his most used language?", "Which projects use AI?", "Any cybersecurity projects?", "Does he make games?", "Surprise me with a project",
   "What is he working on right now?", "What can I do on this site?", "What are the keyboard shortcuts?", "Tell me about DevFest",
   "Is he open to opportunities?", "Where is he based?", "Tell me a joke", "What is the Technology Map?", "How does PhishLens score links?",
-  "What is Dayform?", "Tell me about CodeGuard AI", "What is SmartFileOrganizerPro?", "Tell me about Calcora", "What is the Journey timeline?"
+  "What is Dayform?", "What kinds of projects are there?", "Which projects are about productivity?", "Any projects for students or learning?", "Is there a project for the Philippines?", "Which projects are in development?", "How do I see a project's details?", "What is Dayform?", "Tell me about CodeGuard AI", "What is SmartFileOrganizerPro?", "Tell me about Calcora", "What is the Journey timeline?"
 ];
 const shuffle = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 /** n suggestions: a couple tied to the section being viewed, the rest random from the pool */

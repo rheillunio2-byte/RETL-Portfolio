@@ -1,21 +1,26 @@
 /* =====================================================================
    RETL · sound identity
    · 100% synthesized with Web Audio: zero audio files, ~0 KB of assets
-   · ALWAYS ON and loud: there is no mute switch. The browser only allows audio
-     after a first click / key press, so a tiny "press any key" gate starts the
-     intro (whenAudioReady) and from then on every cue is audible.
+   · OPT-IN: sound is off until the visitor chooses "Enter with sound" on the
+     intro gate or flips the toggle in the top bar. The choice is remembered
+     (localStorage) and can be changed at any time. Nothing ever autoplays, and
+     reduced-motion visitors start silent.
    · Hard limits keep it clean: max 3 simultaneous voices, per-sound throttles,
      no sound on plain mouse movement
    ===================================================================== */
 
-const MAX_GAIN = 0.9;                     // loud on purpose; a compressor keeps peaks clean
+const MAX_GAIN = 0.6;                     // moderate level; a compressor keeps peaks clean
 const MAX_VOICES = 3;
 const finePointer = window.matchMedia("(pointer:fine)").matches;
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const isReady = () => document.body.classList.contains("is-ready");
 
-const state = { on: true, vol: 1 };
+const PREF = "retl-sound";
+const readPref = () => { try { return localStorage.getItem(PREF); } catch { return null; } };
+const writePref = v => { try { localStorage.setItem(PREF, v); } catch { /* private mode */ } };
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const state = { on: !reducedMotion && readPref() === "on", vol: 1 };
 
 /* ---------------------------------------------------------------- */
 /* Audio engine (created lazily, inside a user gesture)             */
@@ -98,6 +103,7 @@ const SOUNDS = {
 };
 
 function play(name) {
+  if (!state.on) return;
   const def = SOUNDS[name];
   if (!def) return;
   const now = performance.now();
@@ -115,32 +121,64 @@ function play(name) {
 /* Public API + the "press any key" gate                            */
 /* ---------------------------------------------------------------- */
 export const sfx = { play };
+export const isSoundOn = () => state.on;
+
+const toggles = new Set();
+const syncToggles = () => toggles.forEach(b => {
+  b.setAttribute("aria-pressed", String(state.on));
+  b.setAttribute("aria-label", state.on ? "Sound on. Turn sound off" : "Sound off. Turn sound on");
+  b.dataset.state = state.on ? "on" : "off";
+  b.querySelector(".snd-t").textContent = state.on ? "SOUND ON" : "SOUND OFF";
+});
+/** turn sound on/off, remember it, and (when turning on) confirm with a soft cue */
+export function setSound(on, { remember = true } = {}) {
+  state.on = !!on;
+  if (remember) writePref(on ? "on" : "off");
+  if (on) { ensureContext(); setTimeout(() => play("on"), 40); }
+  syncToggles();
+}
+
+function mountToggle() {
+  const host = document.querySelector(".top-right");
+  if (!host || host.querySelector(".sound-toggle")) return;
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "sound-toggle"; b.dataset.sfx = "off";
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="snd-wave" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg><span class="snd-t"></span>';
+  b.addEventListener("click", () => setSound(!state.on));
+  toggles.add(b);
+  host.prepend(b);
+  syncToggles();
+}
+mountToggle();
 
 /**
- * Resolves once audio is allowed to play. If the browser already allows it, resolves
- * immediately; otherwise shows a minimal gate inside #boot and waits for the first
- * click / tap / key press (which unlocks audio), so the intro's very first sound is heard.
+ * Resolves when the intro may start. Audio is opt-in: with a stored "off" choice (or reduced
+ * motion) this resolves immediately and nothing is shown. Otherwise a small gate offers
+ * "Enter with sound" / "Enter silently". The click is the user gesture browsers require.
  */
 export function whenAudioReady() {
   const boot = document.getElementById("boot");
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const c = ensureContext();
-  if (!c || !boot || reduce || c.state === "running") return Promise.resolve();
+  if (!boot || reducedMotion || readPref() === "off") return Promise.resolve();
   return new Promise(resolve => {
-    const gate = document.createElement("button");
-    gate.type = "button"; gate.className = "audio-gate";
-    gate.innerHTML = '<span class="audio-gate__mark" aria-hidden="true"></span><b>RETL</b><span class="audio-gate__t">CLICK OR PRESS ANY KEY TO BOOT <i aria-hidden="true">·</i> SOUND ON</span>';
+    const gate = document.createElement("div");
+    gate.className = "audio-gate"; gate.setAttribute("role", "group"); gate.setAttribute("aria-label", "Sound preference");
+    gate.innerHTML = '<span class="audio-gate__mark" aria-hidden="true"></span><b>RETL</b>' +
+      '<span class="audio-gate__t">CHOOSE HOW TO ENTER</span>' +
+      '<span class="audio-gate__row"><button type="button" class="audio-gate__btn" data-snd="on">Enter with sound</button>' +
+      '<button type="button" class="audio-gate__btn audio-gate__btn--quiet" data-snd="off">Enter silently</button></span>' +
+      '<span class="audio-gate__t audio-gate__t--hint">You can change this any time with the sound button.</span>';
     boot.appendChild(gate);
-    let done = false;
-    const go = e => {
-      if (done || e?.isTrusted === false) return;
-      done = true;
-      window.removeEventListener("pointerdown", go, true); window.removeEventListener("keydown", go, true); window.removeEventListener("touchstart", go, true);
-      ensureContext();
+    const choose = on => {
+      setSound(on);
       const fin = () => { gate.remove(); resolve(); };
-      c.state === "running" ? fin() : c.resume().then(fin).catch(fin);
+      const c = on ? ensureContext() : null;
+      c && c.state !== "running" ? c.resume().then(fin).catch(fin) : fin();
     };
-    window.addEventListener("pointerdown", go, true); window.addEventListener("keydown", go, true); window.addEventListener("touchstart", go, true);
+    gate.addEventListener("click", e => {
+      const b = e.target.closest("[data-snd]");
+      if (b) choose(b.dataset.snd === "on");
+    });
+    gate.querySelector("[data-snd=on]").focus({ preventScroll: true });
   });
 }
 
@@ -185,6 +223,3 @@ window.addEventListener("retl:section", () => {
 });
 window.addEventListener("retl:contact-sent", () => play("success"));
 
-// any first gesture unlocks audio for the rest of the visit
-const unlock = () => ensureContext();
-["pointerdown", "keydown", "touchstart"].forEach(t => window.addEventListener(t, unlock, { once: true, passive: true, capture: true }));

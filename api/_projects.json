@@ -1,0 +1,250 @@
+{
+  "generatedFrom": "index.html",
+  "projects": [
+    {
+      "name": "PromptPilot",
+      "type": "REACT · TYPESCRIPT · AI",
+      "description": "An AI prompt engineering workspace to create, organize, test, compare, and optimize prompts across AI models.",
+      "featured": true,
+      "domains": [
+        "ai",
+        "devtools"
+      ],
+      "repository": "https://github.com/rheillunio2-byte/Prompt-Pilot",
+      "liveDemo": "",
+      "status": "",
+      "features": [
+        "Create prompts",
+        "Organize prompts",
+        "Test prompts",
+        "Compare prompts across AI models",
+        "Optimize prompts"
+      ],
+      "limitations": [],
+      "notes": ""
+    },
+    {
+      "name": "SmartFileOrganizerPro",
+      "type": "PYTHON · DESKTOP · AUTOMATION",
+      "description": "A desktop utility that automatically sorts files into categorized folders based on file types.",
+      "featured": false,
+      "domains": [
+        "productivity"
+      ],
+      "repository": "https://github.com/rheillunio2-byte/SmartFileOrganizerPro",
+      "liveDemo": "",
+      "status": "",
+      "features": [
+        "Scans a chosen directory",
+        "Moves files into categorized folders",
+        "Sorts by file type"
+      ],
+      "limitations": [],
+      "notes": ""
+    },
+    {
+      "name": "CommitQuest",
+      "type": "WEB · GAMIFICATION · GITHUB",
+      "description": "A gamified developer productivity platform with coding quests, XP, activity streaks, achievements, and GitHub connection.",
+      "featured": false,
+      "domains": [
+        "devtools",
+        "productivity"
+      ],
+      "repository": "https://github.com/rheillunio2-byte/Commit-Quest",
+      "liveDemo": "",
+      "status": "",
+      "features": [
+        "Coding quests",
+        "XP",
+        "Activity streaks",
+        "Achievements",
+        "GitHub connection"
+      ],
+      "limitations": [],
+      "notes": ""
+    },
+    {
+      "name": "DayForm",
+      "type": "WEB · PRODUCTIVITY · PLANNING",
+      "description": "An all-in-one personal planner for class schedules, workouts, meals, daily routines, and reusable plans.",
+      "featured": false,
+      "domains": [
+        "productivity"
+      ],
+      "repository": "https://github.com/rheillunio2-byte/DayForm",
+      "liveDemo": "https://dayform-navy.vercel.app/",
+      "status": "live",
+      "features": [
+        "Class schedules",
+        "Workouts",
+        "Meals",
+        "Daily routines",
+        "Reusable plans and templates",
+        "Planners for academic, workout, meals, habits & routines, and tasks & events"
+      ],
+      "limitations": [
+        "Data stays in your browser (local storage), so it isn't synced between devices."
+      ],
+      "notes": ""
+    },
+    {
+      "name": "CodeGuard AI",
+      "type": "PYTHON · AI · SECURITY",
+      "description": "A Python code reviewer combining Bandit, Ruff, and Google Gemini to flag security and code quality issues.",
+      "featured": true,
+      "domains": [
+        "ai",
+        "security",
+        "devtools"
+      ],
+      "repository": "https://github.com/rheillunio2-byte/CodeGuard-AI",
+      "liveDemo": "",
+      "status": "",
+      "features": [
+        "Flags security issues",
+        "Flags code quality issues",
+        "Combines Bandit, Ruff and Google Gemini"
+      ],
+      "limitations": [],
+      "notes": ""
+    },
+    {
+      "name": "SafeRoute PH",
+      "type": "WEB · MAPS · COMMUNITY",
+      "description": "A disaster preparedness platform with maps, emergency contacts, evacuation planning, and go-bag checklists.",
+      "featured": false,
+      "domains": [
+        "ph"
+      ],
+      "repository": "https://github.com/rheillunio2-byte/SafeRoutePH",
+      "liveDemo": "",
+      "status": "",
+      "features": [
+        "Maps",
+        "Emergency contacts",
+        "Evacuation planning",
+        "Go-bag checklists"
+      ],
+      "limitations": [],
+      "notes": ""
+    },
+    {
+      "name": "Logic Lab",
+      "type": "JAVASCRIPT · EDUCATION",
+      "description": "An interactive digital logic simulator for building circuits, testing gates, and generating truth tables.",
+      "featured": false,
+      "domains": [
+        "edu"
+      ],
+      "repository": "https://github.com/rheillunio2-byte/Logic-Lab",
+      "liveDemo": "https://logic-lab-chi.vercel.app/",
+      "status": "live",
+      "features": [
+        "Build circuits",
+        "Test gates",
+        "Generate truth tables"
+      ],
+      "limitations": [],
+      "notes": "Its live site bills it as a Digital Logic Studio."
+    },
+    {
+      "name": "APIHub",
+      "type": "TYPESCRIPT · API TOOLS",
+      "description": "A platform to discover, test, and integrate free and freemium APIs through an interactive playground.",
+      "featured": false,
+      "domains": [
+        "devtools"
+      ],
+      "repository": "https://github.com/rheillunio2-byte/APIHub",
+      "liveDemo": "https://api-hub-puce.vercel.app/",
+      "status": "live",
+      "features": [
+        "Discover free and freemium APIs",
+        "Test them in an interactive playground",
+        "Integrate them"
+      ],
+      "limitations": [],
+      "notes": "Its live tagline: Discover. Test. Integrate."
+    },
+    {
+      "name": "Calcora",
+      "type": "REACT · VITE · MATH",
+      "description": "A calculator and smart math solver with step-by-step solutions and an intuitive interface.",
+      "featured": false,
+      "domains": [
+        "edu"
+      ],
+      "repository": "https://github.com/rheillunio2-byte/Calcora",
+      "liveDemo": "",
+      "status": "",
+      "features": [
+        "Calculator",
+        "Smart math solver",
+        "Step-by-step solutions"
+      ],
+      "limitations": [],
+      "notes": ""
+    },
+    {
+      "name": "Bug Hunter Simulator",
+      "type": "GAME · DEBUGGING · LEARNING",
+      "description": "An interactive debugging game with missions, XP, and achievements that makes problem-solving playful.",
+      "featured": false,
+      "domains": [
+        "edu"
+      ],
+      "repository": "https://github.com/rheillunio2-byte/Bug-Hunter-Simulator-GLITCHWILD",
+      "liveDemo": "",
+      "status": "",
+      "features": [
+        "Debugging missions",
+        "XP",
+        "Achievements"
+      ],
+      "limitations": [],
+      "notes": ""
+    },
+    {
+      "name": "PhishLens",
+      "type": "WEB · SECURITY · LOCAL-ONLY",
+      "description": "Explainable, local-only URL risk inspection that shows why a link looks suspicious, without ever opening it.",
+      "featured": false,
+      "domains": [
+        "security"
+      ],
+      "repository": "https://github.com/rheillunio2-byte/PhishLens",
+      "liveDemo": "https://phishlens-pi.vercel.app/",
+      "status": "live",
+      "features": [
+        "Runs entirely in the browser",
+        "Never opens the link or queries DNS/WHOIS",
+        "Checks structural signals such as raw IPs, punycode, shorteners and look-alike wording",
+        "Explains every signal behind the 0 to 100 risk score"
+      ],
+      "limitations": [
+        "A low score is not a guarantee of safety."
+      ],
+      "notes": ""
+    },
+    {
+      "name": "PaperTrail",
+      "type": "REACT · VITE · RESEARCH",
+      "description": "A research workspace for collecting papers, mapping citations and exploring questions worth asking.",
+      "featured": false,
+      "domains": [
+        "edu"
+      ],
+      "repository": "",
+      "liveDemo": "https://paper-trail-cyan.vercel.app/",
+      "status": "live",
+      "features": [
+        "Collect papers",
+        "Map citations",
+        "Explore questions worth asking"
+      ],
+      "limitations": [],
+      "notes": "Its source repository isn't linked from this portfolio; the card links to the live site."
+    }
+  ]
+}

@@ -1,15 +1,14 @@
 /* RETL · "Star the repo" CTA — live star count + a little burst of stars on click */
 import "./star.css";
+import { ghJSON, PORTFOLIO_REPO } from "./github.js";
 
-const REPO = "rheillunio2-byte/RETL-Portfolio";
 const btn = document.getElementById("star-btn");
 const countEl = document.getElementById("star-count");
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (btn && countEl) {
   /* live count (cached for 10 min; silently hidden if the repo is private / not yet public / rate-limited) */
-  const KEY = "retl-star-count";
-  const show = n => {
+    const show = n => {
     countEl.hidden = false;
     if (reduce) { countEl.textContent = n.toLocaleString(); return; }
     const t0 = performance.now(), dur = 900;
@@ -20,19 +19,11 @@ if (btn && countEl) {
     };
     requestAnimationFrame(step);
   };
+  // never shows a number unless GitHub actually returned one; otherwise the count stays hidden
   const load = async () => {
-    try {
-      const cached = JSON.parse(sessionStorage.getItem(KEY) || "null");
-      if (cached && Date.now() - cached.t < 600000) return show(cached.n);
-    } catch { /* storage unavailable */ }
-    try {
-      const res = await fetch(`https://api.github.com/repos/${REPO}`, { headers: { Accept: "application/vnd.github+json" } });
-      if (!res.ok) return;
-      const n = Number((await res.json()).stargazers_count);
-      if (!Number.isFinite(n)) return;
-      try { sessionStorage.setItem(KEY, JSON.stringify({ n, t: Date.now() })); } catch { /* ignore */ }
-      show(n);
-    } catch { /* offline — the button still works */ }
+    const { data } = await ghJSON(`https://api.github.com/repos/${PORTFOLIO_REPO}`);
+    const n = Number(data?.stargazers_count);
+    if (Number.isFinite(n) && n >= 0) show(n);
   };
   new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { ob.disconnect(); load(); } }, { rootMargin: "300px" }).observe(btn);
 

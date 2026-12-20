@@ -20,7 +20,7 @@ const GREETING_MORE = [
   "I can walk you through the projects (several have live demos), the published research, the certificates, and the tech behind it all.",
   "Tap a prompt below, or type your own. I only say what's actually on this portfolio, and I'll tell you when I don't know. 😉"
 ];
-const MORE = "More ideas ↻";
+const MORE = "More ideas ✦";
 const ENDPOINT = import.meta.env?.VITE_MINI_RETL_ENDPOINT || "";       // optional, your own proxy URL
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(pointer:fine)").matches;
@@ -51,7 +51,8 @@ root.innerHTML = `  <div class="mr-nudge" id="mr-nudge" hidden>
   <section class="mr-panel" id="mr-panel" role="dialog" aria-label="Chat with Mini RETL" hidden>
     <header class="mr-head">
       <span class="mr-head-av">${FACE_HEAD}</span>
-      <div class="mr-head-t"><strong>Mini RETL</strong><span><i class="mr-live" aria-hidden="true"></i>Portfolio guide · answers from this site</span></div>
+      <div class="mr-head-t"><strong>Mini RETL</strong><span><i class="mr-live" aria-hidden="true"></i>Portfolio guide<em class="mr-sub-x"> · answers from this site</em></span></div>
+      <button type="button" class="mr-reset" aria-label="Start a new conversation" title="Start a new conversation"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg><span class="mr-reset-t">NEW CHAT</span></button>
       <button type="button" class="mr-min" aria-label="Minimize chat"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button>
     </header>
     <div class="mr-log" id="mr-log" tabindex="0" aria-label="Conversation with Mini RETL"></div>
@@ -159,6 +160,8 @@ function renderActions(actions) {
       node = el("button", "mr-act", a.label); node.type = "button";
       node.addEventListener("click", () => {
         if (a.go) goTo(a.go);
+        else if (a.project) window.dispatchEvent(new CustomEvent("retl:project", { detail: { key: a.project } }));
+        else if (a.filter) { goTo("projects"); setTimeout(() => document.querySelector(`.filter[data-filter="${a.filter}"]`)?.click(), 700); }
         else if (a.event) window.dispatchEvent(new CustomEvent("retl:action", { detail: a.event }));
       });
     }
@@ -231,8 +234,8 @@ async function answer(text) {
   try {
     const res = await fetch(ENDPOINT, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: text, history: history.slice(-6), grounding: k.buildGrounding(ctx.projects) }),
-      signal: AbortSignal.timeout(9000)
+      body: JSON.stringify({ message: text, history: history.slice(-6).map(({ r, t }) => ({ r, t: String(t).slice(0, 600) })) }),   // grounding lives on the server (api/mini-retl.js)
+      signal: AbortSignal.timeout(10000)
     });
     if (!res.ok) throw new Error(String(res.status));
     const data = await res.json();
@@ -265,7 +268,7 @@ async function ask(text) {
   const acts = renderActions(r.actions);
   if (acts) { col.appendChild(acts); if (nearBottom()) toBottom(true); }
   live.textContent = r.text.replace(/\n+/g, ". ");
-  history.push({ r: "b", t: r.text, a: r.actions?.filter(a => a.href || a.go || a.event) });
+  history.push({ r: "b", t: r.text, a: r.actions?.filter(a => a.href || a.go || a.event || a.project || a.filter) });
   renderChips(r.chips?.length ? r.chips : k0Chips());
   persist();
   if (r.navigate) setTimeout(() => goTo(r.navigate), 450);
@@ -306,13 +309,14 @@ async function open() {
   launch.setAttribute("aria-expanded", "true");
   launch.setAttribute("aria-label", "Minimize chat with Mini RETL");
   sfx.play("open"); setMood("happy", 1800);
+  // focus right away (don't wait for the greeting to finish typing); never on touch screens, where it would pop the keyboard over the chat
+  if (finePointer) setTimeout(() => input.focus({ preventScroll: true }), reduceMotion ? 0 : 160);
   if (!log.childElementCount) restore();
   const k = await loadKnowledge();
   if (!history.length && !greeted) { greeted = true; await greetMore(k); }
   else if (!lastChips || !history.length) renderChips(k.initialChips(section));
   else renderChips();
   toBottom();
-  setTimeout(() => input.focus({ preventScroll: true }), reduceMotion ? 0 : 160);
 }
 
 function close(returnFocus = true) {
@@ -329,6 +333,16 @@ function close(returnFocus = true) {
 
 launch.addEventListener("click", () => (isOpen ? close() : open()));
 $(".mr-min", root).addEventListener("click", () => close());
+$(".mr-reset", root).addEventListener("click", async () => {
+  if (busy) return;
+  history = []; lastChips = null; ctx.lastProject = null; ctx.lastTopic = "";
+  try { sessionStorage.removeItem(STORE); } catch { /* ignore */ }
+  restore();
+  live.textContent = "Conversation cleared.";
+  const k = await loadKnowledge();
+  renderChips(k.initialChips(section));
+  input.focus({ preventScroll: true });
+});
 form.addEventListener("submit", e => { e.preventDefault(); ask(input.value); });
 root.addEventListener("keydown", e => { if (e.key === "Escape" && isOpen) { e.stopPropagation(); close(); } });
 launch.addEventListener("pointerenter", () => { if (!isOpen && root.dataset.mood === "idle") setMood("happy", 1400); }, { passive: true });

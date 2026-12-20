@@ -1,0 +1,112 @@
+/* =====================================================================
+   RETL · v4 layer: sound controls, skip link, project showcase, dialogs
+   ===================================================================== */
+
+/* ---------- skip link ---------- */
+.skip-link{position:fixed;left:12px;top:-60px;z-index:400;padding:10px 16px;border-radius:10px;background:#a875ff;color:#08070c;font:600 13px var(--font,'Manrope',sans-serif);text-decoration:none;transition:top .2s}
+.skip-link:focus{top:12px}
+
+/* ---------- audio gate (opt-in) ---------- */
+.audio-gate{cursor:default;border:0}
+.audio-gate__t{animation:none}
+.audio-gate__t--hint{opacity:.7;font-size:9px}
+.audio-gate__row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 16px}
+.audio-gate__btn{font:600 13px var(--font,'Manrope',sans-serif);letter-spacing:.02em;padding:12px 22px;border-radius:999px;border:1px solid rgba(197,162,255,.55);background:linear-gradient(100deg,#7541c7,#a875ff);color:#fff;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.audio-gate__btn--quiet{background:transparent;color:#d9c8ff}
+.audio-gate__btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(168,117,255,.35)}
+.audio-gate__btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* ---------- sound toggle (top bar) ---------- */
+.sound-toggle{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;border:1px solid rgba(168,117,255,.35);background:rgba(23,17,31,.6);color:#cdbbff;font:500 10.5px var(--mono,'DM Mono',monospace);letter-spacing:.14em;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.sound-toggle:hover{border-color:#a875ff;color:#fff}
+.sound-toggle:focus-visible,.top-github:focus-visible{outline:2px solid #a875ff;outline-offset:3px}
+.sound-toggle[data-state="off"] .snd-wave{display:none}
+.sound-toggle[data-state="on"]{background:rgba(168,117,255,.18);color:#fff}
+@media (max-width:650px){.sound-toggle .snd-t{display:none}.sound-toggle{padding:9px}.availability{display:none}}
+
+/* ---------- global focus visibility ---------- */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #c5a2ff;outline-offset:3px}
+
+/* ---------- reduced motion: honour it everywhere ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .marquee-track{animation:none!important}
+}
+
+/* ---------- category filters ---------- */
+.filter-row{flex-wrap:wrap}
+.filter-status{margin:-4px 0 18px;font:11px var(--mono,'DM Mono',monospace);letter-spacing:.14em;color:#9a8fb0}
+
+/* ---------- status badge on cards ---------- */
+.pstatus{display:inline-flex;align-items:center;gap:6px;font:500 9.5px var(--mono,'DM Mono',monospace);letter-spacing:.16em;padding:4px 9px;border-radius:999px;border:1px solid rgba(168,117,255,.35);color:#cdbbff;text-transform:uppercase}
+.pstatus i{width:6px;height:6px;border-radius:50%;background:#9a8fb0}
+.pstatus[data-status="live"]{border-color:rgba(80,220,140,.5);color:#8ff0b8}.pstatus[data-status="live"] i{background:#50dc8c;box-shadow:0 0 8px #50dc8c}
+.pstatus[data-status="in-development"]{border-color:rgba(255,196,90,.5);color:#ffd58a}.pstatus[data-status="in-development"] i{background:#ffc45a}
+.pstatus[data-status="prototype"]{border-color:rgba(120,180,255,.5);color:#a9ceff}.pstatus[data-status="prototype"] i{background:#78b4ff}
+.pstatus[data-status="archived"]{opacity:.8}
+.project-details-btn{margin-top:10px;align-self:flex-start;font:600 12px var(--font,'Manrope',sans-serif);letter-spacing:.04em;padding:8px 14px;border-radius:999px;border:1px solid rgba(168,117,255,.45);background:rgba(168,117,255,.1);color:#e6dbff;cursor:pointer;transition:background .2s,transform .2s}
+.project-details-btn:hover{background:rgba(168,117,255,.25);transform:translateY(-1px)}
+
+/* ---------- project detail dialog ---------- */
+dialog.pd{padding:0;border:1px solid rgba(168,117,255,.4);border-radius:20px;background:#100d17;color:#efe9fa;width:min(880px,calc(100vw - 24px));max-height:min(88vh,900px);overflow:hidden;box-shadow:0 30px 120px rgba(0,0,0,.7),0 0 80px rgba(117,65,199,.25)}
+dialog.pd::backdrop{background:rgba(5,3,10,.78);backdrop-filter:blur(6px)}
+dialog.pd[open]{display:flex;flex-direction:column;animation:pdIn .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes pdIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.pd__head{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:22px 24px 14px;border-bottom:1px solid rgba(168,117,255,.18)}
+.pd__kicker{font:500 10px var(--mono,'DM Mono',monospace);letter-spacing:.2em;color:#a875ff}
+.pd__head h2{margin:6px 0 8px;font:800 clamp(24px,4vw,34px)/1.1 var(--font,'Manrope',sans-serif);letter-spacing:-.02em}
+.pd__badges{display:flex;gap:8px;flex-wrap:wrap}
+.pd__x{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(168,117,255,.4);background:transparent;color:#efe9fa;font-size:16px;cursor:pointer}
+.pd__x:hover{background:rgba(168,117,255,.2)}
+.pd__body{overflow:auto;padding:20px 24px 24px;display:grid;gap:22px;grid-template-columns:1.25fr 1fr}
+.pd__body img.pd__tile{width:100%;height:auto;border-radius:12px;border:1px solid rgba(168,117,255,.25);aspect-ratio:3/2;object-fit:cover}
+.pd__sec h3{margin:0 0 8px;font:500 10.5px var(--mono,'DM Mono',monospace);letter-spacing:.2em;color:#a875ff;text-transform:uppercase}
+.pd__sec p,.pd__sec li{margin:0;font-size:14.5px;line-height:1.65;color:#d5cce6}
+.pd__sec ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.pd__chips{display:flex;gap:6px;flex-wrap:wrap}
+.pd__chips span{font:500 11px var(--mono,'DM Mono',monospace);padding:5px 10px;border-radius:999px;background:rgba(168,117,255,.12);border:1px solid rgba(168,117,255,.28)}
+.pd__flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 11.5px var(--mono,'DM Mono',monospace)}
+.pd__flow span{padding:6px 10px;border-radius:8px;border:1px dashed rgba(168,117,255,.5);background:rgba(168,117,255,.07)}
+.pd__flow i{font-style:normal;color:#a875ff}
+.pd__note{font-size:12.5px!important;color:#9a8fb0!important}
+.pd__foot{display:flex;gap:10px;flex-wrap:wrap;padding:16px 24px;border-top:1px solid rgba(168,117,255,.18);background:rgba(8,7,12,.6)}
+.pd__foot .button{padding:10px 18px;font-size:13px}
+.pd__full{grid-column:1/-1}
+@media (max-width:720px){.pd__body{grid-template-columns:1fr}dialog.pd{border-radius:16px}}
+
+/* ---------- Mini RETL extras ---------- */
+.mr-reset{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--mr-line,rgba(160,190,255,.16));background:rgba(255,255,255,.03);color:#bcd0ee;font:500 9.5px var(--mono,'DM Mono',monospace);letter-spacing:.12em;white-space:nowrap;cursor:pointer;transition:.2s}
+.mr-reset:hover{background:rgba(77,163,255,.16);color:#fff;border-color:rgba(143,208,255,.5)}
+.mr-reset:focus-visible{outline:2px solid var(--mr-blue,#4da3ff);outline-offset:2px}
+.mr-head{gap:8px}
+.mr-head-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-head-t strong{white-space:nowrap}
+@media (max-width:650px){
+  .mr-reset{width:34px;padding:0}
+  .mr-reset-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .mr-head{padding:12px 12px 11px 12px}
+}
+
+/* ---------- certificate lightbox + project grid niceties ---------- */
+.project-card.is-hidden{display:none}
+
+/* ---------- technology map: relationships ---------- */
+.tm-related{margin-top:16px}
+.tm-related .tm-label{margin-bottom:8px}
+
+/* ---------- phone layout fixes ---------- */
+.mr-sub-x{font-style:normal}
+@media (max-width:650px){
+  .top-right{gap:8px!important}
+  .mr-sub-x{display:none}
+}
+/* decorative emblem captions collide with the hero meta row on narrow screens */
+@media (max-width:900px){.hero-art .art-label{display:none}}
+
+/* phones: floating helpers must not sit on top of reading text or the main buttons */
+@media (max-width:650px){
+  .mr-nudge{display:none!important}            /* the launcher already carries an ASK badge */
+  .like-fab{transform:scale(.82);transform-origin:left bottom;opacity:.92}
+}
+
+@media (max-width:650px){ .hero{padding-top:84px!important;min-height:700px!important} .hero-content{padding-bottom:60px!important} }
