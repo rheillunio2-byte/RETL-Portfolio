@@ -4,33 +4,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#08070c" />
-  <meta name="description" content="RETL — Software developer, Computer Science student, and researcher building thoughtful digital experiences." />
+  <meta name="description" content="RETL (Rheil Evans Lunio): Computer Science student, developer and researcher in Cagayan de Oro, Philippines. Explore 12 projects (AI tools, security, developer tools, education), a published research paper and Mini RETL, an interactive portfolio guide." />
   <meta name="author" content="Rheil Evans Lunio (RETL)" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://retl-portfolio.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="RETL" />
   <meta property="og:url" content="https://retl-portfolio.vercel.app/" />
-  <meta property="og:title" content="RETL — Developer Portfolio" />
-  <meta property="og:description" content="Turning ideas into projects. Explore RETL's projects, published research and an interactive guide, Mini RETL." />
+  <meta property="og:title" content="RETL | Developer Portfolio" />
+  <meta property="og:locale" content="en_PH" />
+  <meta property="og:description" content="Building ideas into real things. Explore RETL's projects, published research and an interactive guide, Mini RETL." />
   <meta property="og:image" content="https://retl-portfolio.vercel.app/art/expand-banner.jpg" />
+  <meta property="og:image:width" content="1920" />
+  <meta property="og:image:height" content="1080" />
   <meta property="og:image:alt" content="RETL emblem on a violet grid" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="RETL — Developer Portfolio" />
-  <meta name="twitter:description" content="Software, Python, AI workflows and research by Rheil Evans Lunio (RETL)." />
+  <meta name="twitter:title" content="RETL | Developer Portfolio" />
+  <meta name="twitter:description" content="Projects, research and an interactive guide by Rheil Evans Lunio (RETL)." />
   <meta name="twitter:image" content="https://retl-portfolio.vercel.app/art/expand-banner.jpg" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Rheil Evans Lunio","alternateName":"RETL","url":"https://retl-portfolio.vercel.app/","description":"Computer Science student, software developer and researcher based in Cagayan de Oro, Philippines.","knowsAbout":["Python","JavaScript","TypeScript","React","Web development","AI-assisted development","Cybersecurity","Data analysis","Statistical modeling"],"sameAs":["https://github.com/rheillunio2-byte","https://www.linkedin.com/in/rheil-evans-lunio-039560423/","https://www.facebook.com/rheil.evans","https://www.instagram.com/i_onre/","https://www.tiktok.com/@i_onremf"]}</script>
-  <title>RETL — Developer Portfolio</title>
+  <meta name="twitter:image:alt" content="RETL emblem on a violet grid" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Rheil Evans Lunio","alternateName":"RETL","url":"https://retl-portfolio.vercel.app/","description":"Computer Science student, software developer and researcher based in Cagayan de Oro, Philippines.","knowsAbout":["Python","JavaScript","TypeScript","React","Web development","AI-assisted development","Cybersecurity","Data analysis","Statistical modeling"],"sameAs":["https://github.com/rheillunio2-byte","https://www.linkedin.com/in/rheil-evans-lunio-039560423/","https://www.facebook.com/rheil.evans","https://www.instagram.com/i_onre/","https://www.tiktok.com/@i_onremf"]},{"@type":"WebSite","name":"RETL | Developer Portfolio","url":"https://retl-portfolio.vercel.app/","inLanguage":"en","author":{"@type":"Person","name":"Rheil Evans Lunio"}}]}</script>
+  <title>RETL | Developer Portfolio: projects, research and Mini RETL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
+  <noscript><style>#boot{display:none!important}.reveal{opacity:1!important;transform:none!important}body.is-loading{overflow:auto!important}</style></noscript>
   <link rel="stylesheet" href="/src/style.css">
   <link rel="stylesheet" href="/src/boot.css">
   <style>#boot{position:fixed;inset:0;z-index:200;background:#030207}</style>
 </head>
 <body class="is-loading">
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="Welcome to RETL's portfolio"></div>
   <div class="scroll-progress" aria-hidden="true"><i></i></div>
   <div class="noise"></div>
@@ -40,7 +46,7 @@
   <div id="app">
     <header class="topbar">
       <a class="brand" href="#home" aria-label="RETL home">
-        <img class="brand-logo" src="/brand/retl-wordmark.png" alt="RETL">
+        <img class="brand-logo" src="/brand/retl-wordmark.png" alt="RETL" width="1200" height="273">
       </a>
       <div class="top-right">
         <span class="availability"><i></i> OPEN TO OPPORTUNITIES</span>
@@ -48,7 +54,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <section class="hero section" id="home">
         <div class="hero-grid"></div>
         <div class="hero-content reveal">
@@ -122,6 +128,9 @@
                 <button type="button" class="ae-chip" data-tech-topic="AI-assisted development">AI-assisted development</button>
                 <button type="button" class="ae-chip" data-tech-topic="Web applications">Web applications</button>
                 <button type="button" class="ae-chip" data-tech-topic="Cybersecurity">Cybersecurity</button>
+                <button type="button" class="ae-chip" data-tech-topic="Developer tools">Developer tools</button>
+                <button type="button" class="ae-chip" data-tech-topic="Education & learning">Education &amp; learning</button>
+                <button type="button" class="ae-chip" data-tech-topic="Philippine-focused solutions">Philippine-focused solutions</button>
                 <button type="button" class="ae-chip" data-tech-topic="Data analysis">Data analysis</button>
                 <button type="button" class="ae-chip" data-tech-topic="Research">Research</button>
               </div>
@@ -136,8 +145,8 @@
           </div>
         </div>
         <div class="about-stats reveal">
-          <div><strong id="repo-count" data-count="30">30<span>+</span></strong><small>PUBLIC REPOSITORIES</small></div>
-          <div><strong data-count="18">18</strong><small>STARRED REPOSITORIES</small></div>
+          <div><strong id="stat-projects" data-count="12">12</strong><small>FEATURED PROJECTS</small></div>
+          <div><strong id="stat-live" data-count="5">5</strong><small>LINKED LIVE DEMOS</small></div>
           <div><strong>01</strong><small>RESEARCH PUBLICATION</small></div>
           <div><strong>∞</strong><small>IDEAS TO EXPLORE</small></div>
         </div>
@@ -154,60 +163,64 @@
           <div><h2>Things I've <span class="gradient-text">made.</span></h2><p>A selection of projects, experiments, and tools from my GitHub.</p></div>
           <a class="text-link desktop-link" href="https://github.com/rheillunio2-byte?tab=repositories" target="_blank" rel="noreferrer">ALL REPOSITORIES <span>↗</span></a>
         </div>
-        <div class="filter-row reveal" role="tablist" aria-label="Filter projects">
-          <button class="filter active" data-filter="all" role="tab" aria-selected="true">ALL WORK <span>01</span></button>
-          <button class="filter" data-filter="web" role="tab" aria-selected="false">WEB / APPS</button>
-          <button class="filter" data-filter="python" role="tab" aria-selected="false">PYTHON / AI</button>
-          <button class="filter" data-filter="other" role="tab" aria-selected="false">OTHER</button>
+        <div class="filter-row reveal" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true">ALL WORK <span>01</span></button>
+          <button type="button" class="filter" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+          <button type="button" class="filter" data-filter="security" aria-pressed="false">CYBERSECURITY</button>
+          <button type="button" class="filter" data-filter="devtools" aria-pressed="false">DEVELOPER TOOLS</button>
+          <button type="button" class="filter" data-filter="productivity" aria-pressed="false">PRODUCTIVITY</button>
+          <button type="button" class="filter" data-filter="edu" aria-pressed="false">EDUCATION &amp; RESEARCH</button>
+          <button type="button" class="filter" data-filter="ph" aria-pressed="false">PHILIPPINE-FOCUSED</button>
         </div>
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
         <div class="project-grid" id="project-grid">
           
-          <article class="project-card featured" data-category="web">
+          <article class="project-card featured" data-domains="ai devtools" data-category="web">
             <div class="project-visual visual-api"><div class="api-window"><div class="api-bar"><i></i><i></i><i></i></div><span class="api-method">PROMPT / LAB</span><span class="api-url">workspace.ai</span><div class="api-response">compare(prompt_A, prompt_B)<br><b>→ insight unlocked</b></div></div><div class="visual-stamp">01</div></div>
             <div class="project-info"><div><span class="project-type">REACT · TYPESCRIPT · AI</span><h3>PromptPilot</h3><p>An AI prompt engineering workspace to create, organize, test, compare, and optimize prompts across AI models.</p></div><div class="project-actions"><span class="heart-slot" data-like-id="project:promptpilot" data-like-label="Like PromptPilot" data-like-size="20"></span><a class="project-link" href="https://github.com/rheillunio2-byte/Prompt-Pilot" target="_blank" rel="noreferrer" aria-label="Open PromptPilot repository">↗</a></div></div>
           </article>
-          <article class="project-card" data-category="python">
+          <article class="project-card" data-domains="productivity" data-category="python">
             <div class="project-visual visual-code"><div class="visual-top"><span>FILE_ORGANIZER.PY</span><span>DESKTOP UTILITY</span></div><div class="code-lines"><i>01</i><span><b>organize</b>(directory)</span><i>02</i><span>&nbsp;&nbsp;scan(file_types)</span><i>03</i><span>&nbsp;&nbsp;move → folders</span><i>04</i><span class="code-highlight"># a cleaner workspace.</span></div><div class="visual-stamp">02</div></div>
             <div class="project-info"><div><span class="project-type">PYTHON · DESKTOP · AUTOMATION</span><h3>SmartFileOrganizerPro</h3><p>A desktop utility that automatically sorts files into categorized folders based on file types.</p></div><div class="project-actions"><span class="heart-slot" data-like-id="project:smartfileorganizerpro" data-like-label="Like SmartFileOrganizerPro" data-like-size="20"></span><a class="project-link" href="https://github.com/rheillunio2-byte/SmartFileOrganizerPro" target="_blank" rel="noreferrer" aria-label="Open SmartFileOrganizerPro repository">↗</a></div></div>
           </article>
-          <article class="project-card" data-category="other">
+          <article class="project-card" data-domains="devtools productivity" data-category="other">
             <div class="project-visual visual-glitch"><div class="glitch-word">COMMIT<span>QUEST</span></div><div class="glitch-level">XP // STREAK // ACHIEVEMENTS</div><div class="visual-stamp">03</div></div>
             <div class="project-info"><div><span class="project-type">WEB · GAMIFICATION · GITHUB</span><h3>CommitQuest</h3><p>A gamified developer productivity platform with coding quests, XP, activity streaks, achievements, and GitHub connection.</p></div><div class="project-actions"><span class="heart-slot" data-like-id="project:commitquest" data-like-label="Like CommitQuest" data-like-size="20"></span><a class="project-link" href="https://github.com/rheillunio2-byte/Commit-Quest" target="_blank" rel="noreferrer" aria-label="Open CommitQuest repository">↗</a></div></div>
           </article>
-          <article class="project-card" data-category="web" data-live="https://dayform-navy.vercel.app/">
+          <article class="project-card" data-domains="productivity" data-category="web" data-live="https://dayform-navy.vercel.app/">
             <div class="project-visual visual-calc"><div class="calc-screen">DAYFORM <span>WEEKLY PLAN</span><strong>07:30</strong></div><div class="calc-keys"><i>CLASS</i><i>WORKOUT</i><i>MEALS</i><i>TASKS</i></div><div class="visual-stamp">04</div></div>
             <div class="project-info"><div><span class="project-type">WEB · PRODUCTIVITY · PLANNING</span><h3>DayForm</h3><p>An all-in-one personal planner for class schedules, workouts, meals, daily routines, and reusable plans.</p></div><div class="project-actions"><span class="heart-slot" data-like-id="project:dayform" data-like-label="Like DayForm" data-like-size="20"></span><a class="project-link" href="https://github.com/rheillunio2-byte/DayForm" target="_blank" rel="noreferrer" aria-label="Open DayForm repository">↗</a></div></div>
           </article>
 
-          <article class="project-card featured" data-category="python">
+          <article class="project-card featured" data-domains="ai security devtools" data-category="python">
             <div class="project-visual visual-code"><div class="visual-top"><span>CODEGUARD_AI.PY</span><span>PYTHON / AI</span></div><div class="code-lines"><i>01</i><span><b>class</b> CodeGuard:</span><i>02</i><span>&nbsp;&nbsp;analyze(source_code)</span><i>03</i><span>&nbsp;&nbsp;<em>→</em> security_report</span><i>04</i><span class="code-highlight"># review smarter.</span></div><div class="visual-stamp">01</div></div>
             <div class="project-info"><div><span class="project-type">PYTHON · AI · SECURITY</span><h3>CodeGuard AI</h3><p>A Python code reviewer combining Bandit, Ruff, and Google Gemini to flag security and code quality issues.</p></div><div class="project-actions"><span class="heart-slot" data-like-id="project:codeguard-ai" data-like-label="Like CodeGuard AI" data-like-size="20"></span><a class="project-link" href="https://github.com/rheillunio2-byte/CodeGuard-AI" target="_blank" rel="noreferrer" aria-label="Open CodeGuard AI repository">↗</a></div></div>
           </article>
-          <article class="project-card" data-category="web">
+          <article class="project-card" data-domains="ph" data-category="web">
             <div class="project-visual visual-map"><div class="map-grid"></div><div class="map-route"></div><span class="map-pin pin-a">+</span><span class="map-pin pin-b">+</span><span class="map-tag">CDO / PH</span><div class="visual-stamp">02</div></div>
             <div class="project-info"><div><span class="project-type">WEB · MAPS · COMMUNITY</span><h3>SafeRoute PH</h3><p>A disaster preparedness platform with maps, emergency contacts, evacuation planning, and go-bag checklists.</p></div><div class="project-actions"><span class="heart-slot" data-like-id="project:saferoute-ph" data-like-label="Like SafeRoute PH" data-like-size="20"></span><a class="project-link" href="https://github.com/rheillunio2-byte/SafeRoutePH" target="_blank" rel="noreferrer" aria-label="Open SafeRoute PH repository">↗</a></div></div>
           </article>
-          <article class="project-card" data-category="web" data-live="https://logic-lab-chi.vercel.app/">
+          <article class="project-card" data-domains="edu" data-category="web" data-live="https://logic-lab-chi.vercel.app/">
             <div class="project-visual visual-circuit"><div class="circuit-node n1">A</div><div class="circuit-node n2">B</div><div class="circuit-gate">AND</div><div class="circuit-line l1"></div><div class="circuit-line l2"></div><div class="circuit-line l3"></div><div class="visual-stamp">03</div></div>
             <div class="project-info"><div><span class="project-type">JAVASCRIPT · EDUCATION</span><h3>Logic Lab</h3><p>An interactive digital logic simulator for building circuits, testing gates, and generating truth tables.</p></div><div class="project-actions"><span class="heart-slot" data-like-id="project:logic-lab" data-like-label="Like Logic Lab" data-like-size="20"></span><a class="project-link" href="https://github.com/rheillunio2-byte/Logic-Lab" target="_blank" rel="noreferrer" aria-label="Open Logic Lab repository">↗</a></div></div>
           </article>
-          <article class="project-card" data-category="web" data-live="https://api-hub-puce.vercel.app/">
+          <article class="project-card" data-domains="devtools" data-category="web" data-live="https://api-hub-puce.vercel.app/">
             <div class="project-visual visual-api"><div class="api-window"><div class="api-bar"><i></i><i></i><i></i></div><span class="api-method">GET</span><span class="api-url">/api/v1/explore</span><div class="api-response">{ "status": <b>200</b>,<br>&nbsp; "ready": true }</div></div><div class="visual-stamp">04</div></div>
             <div class="project-info"><div><span class="project-type">TYPESCRIPT · API TOOLS</span><h3>APIHub</h3><p>A platform to discover, test, and integrate free and freemium APIs through an interactive playground.</p></div><div class="project-actions"><span class="heart-slot" data-like-id="project:apihub" data-like-label="Like APIHub" data-like-size="20"></span><a class="project-link" href="https://github.com/rheillunio2-byte/APIHub" target="_blank" rel="noreferrer" aria-label="Open APIHub repository">↗</a></div></div>
           </article>
-          <article class="project-card" data-category="web">
+          <article class="project-card" data-domains="edu" data-category="web">
             <div class="project-visual visual-calc"><div class="calc-screen">∑ <span>24 ÷ 3 + 8</span><strong>16</strong></div><div class="calc-keys"><i>AC</i><i>±</i><i>%</i><i>÷</i><i>7</i><i>8</i><i>9</i><i>×</i><i>4</i><i>5</i><i>6</i><i>−</i></div><div class="visual-stamp">05</div></div>
             <div class="project-info"><div><span class="project-type">REACT · VITE · MATH</span><h3>Calcora</h3><p>A calculator and smart math solver with step-by-step solutions and an intuitive interface.</p></div><div class="project-actions"><span class="heart-slot" data-like-id="project:calcora" data-like-label="Like Calcora" data-like-size="20"></span><a class="project-link" href="https://github.com/rheillunio2-byte/Calcora" target="_blank" rel="noreferrer" aria-label="Open Calcora repository">↗</a></div></div>
           </article>
-          <article class="project-card" data-category="other">
+          <article class="project-card" data-domains="edu" data-category="other">
             <div class="project-visual visual-glitch"><div class="glitch-word">GLITCH<span>WILD</span></div><div class="glitch-level">LEVEL_04 // DEBUG</div><div class="visual-stamp">06</div></div>
             <div class="project-info"><div><span class="project-type">GAME · DEBUGGING · LEARNING</span><h3>Bug Hunter Simulator</h3><p>An interactive debugging game with missions, XP, and achievements that makes problem-solving playful.</p></div><div class="project-actions"><span class="heart-slot" data-like-id="project:bug-hunter" data-like-label="Like Bug Hunter Simulator" data-like-size="20"></span><a class="project-link" href="https://github.com/rheillunio2-byte/Bug-Hunter-Simulator-GLITCHWILD" target="_blank" rel="noreferrer" aria-label="Open Bug Hunter Simulator repository">↗</a></div></div>
           </article>
-          <article class="project-card" data-category="web" data-live="https://phishlens-pi.vercel.app/">
+          <article class="project-card" data-domains="security" data-category="web" data-live="https://phishlens-pi.vercel.app/">
             <div class="project-visual visual-scan"><div class="scan-window"><div class="scan-url">https://paypa1-secure<b>.login-check.example</b></div><div class="scan-meter"><i></i></div><div class="scan-row"><span>RISK</span><b>86 / 100 · HIGH</b></div><div class="scan-row dim"><span>SIGNALS</span><b>look-alike · fake subdomain</b></div></div><div class="visual-stamp">11</div></div>
             <div class="project-info"><div><span class="project-type">WEB · SECURITY · LOCAL-ONLY</span><h3>PhishLens</h3><p>Explainable, local-only URL risk inspection that shows why a link looks suspicious, without ever opening it.</p></div><div class="project-actions"><span class="heart-slot" data-like-id="project:phishlens" data-like-label="Like PhishLens" data-like-size="20"></span><a class="project-link" href="https://github.com/rheillunio2-byte/PhishLens" target="_blank" rel="noreferrer" aria-label="Open PhishLens repository">↗</a></div></div>
           </article>
-          <article class="project-card" data-category="web" data-live="https://paper-trail-cyan.vercel.app/" data-norepo="true">
+          <article class="project-card" data-domains="edu" data-category="web" data-live="https://paper-trail-cyan.vercel.app/" data-norepo="true">
             <div class="project-visual visual-trail"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="trail-edges"><path d="M52 112 L120 58 L196 92 L252 40"/><path d="M120 58 L150 130 L196 92"/><path d="M52 112 L150 130"/></g><g class="trail-nodes"><circle cx="52" cy="112" r="7"/><circle cx="120" cy="58" r="10"/><circle cx="196" cy="92" r="8"/><circle cx="252" cy="40" r="6"/><circle cx="150" cy="130" r="6"/></g></svg><div class="visual-stamp">12</div></div>
             <div class="project-info"><div><span class="project-type">REACT · VITE · RESEARCH</span><h3>PaperTrail</h3><p>A research workspace for collecting papers, mapping citations and exploring questions worth asking.</p></div><div class="project-actions"><span class="heart-slot" data-like-id="project:papertrail" data-like-label="Like PaperTrail" data-like-size="20"></span><a class="project-link" href="https://paper-trail-cyan.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open PaperTrail live site">↗</a></div></div>
           </article>
@@ -363,7 +376,7 @@
       </section>
     </main>
 
-    <footer class="footer"><a class="brand" href="#home"><img class="brand-logo" src="/brand/retl-wordmark.png" alt="RETL"></a><span>DESIGNED & BUILT WITH INTENT.</span><a class="footer-star" href="https://github.com/rheillunio2-byte/RETL-Portfolio" target="_blank" rel="noreferrer noopener">★ STAR ON GITHUB</a><span>© <span id="year"></span> RETL</span></footer>
+    <footer class="footer"><a class="brand" href="#home"><img class="brand-logo" src="/brand/retl-wordmark.png" alt="RETL" width="1200" height="273"></a><span>DESIGNED & BUILT WITH INTENT.</span><a class="footer-star" href="https://github.com/rheillunio2-byte/RETL-Portfolio" target="_blank" rel="noreferrer noopener">★ STAR ON GITHUB</a><span>© <span id="year"></span> RETL</span></footer>
 
     <div id="dock-host" class="dock-host" aria-label="Main navigation"></div>
     <div class="like-fab"><span class="heart-slot" data-like-id="portfolio" data-like-label="Like this portfolio" data-like-size="26"></span><span class="like-tip">Enjoying it? Leave a heart</span></div>

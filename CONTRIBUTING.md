@@ -1,117 +1,118 @@
-# Contributing to RETL Portfolio
+<div align="center">
+
+<img src="docs/assets/retl-contributing-header.gif" alt="CONTRIBUTING TO RETL-PORTFOLIO. Improve the experience. Build together." width="100%">
+
+</div>
 
 Thanks for taking the time to look at this project! 💜
 This is a **personal portfolio**, so contributions work a little differently from a typical open-source library. This guide explains what's welcome, what isn't, and how to get a change merged smoothly.
 
+## Contents
+
+[What's welcome](#whats-welcome) · [What's not accepted](#whats-not-accepted) · [Ground rules](#ground-rules) · [Prerequisites and setup](#development-prerequisites-and-setup) · [Architecture](#project-architecture) · [Coding conventions](#coding-conventions) · [Branches and commits](#branch-naming-and-commit-conventions) · [Testing](#testing-requirements) · [Pull requests](#pull-request-workflow) · [Accessibility](#accessibility-expectations) · [Security](#security-reporting)
+
 ## What's welcome
 
-- 🐛 **Bug fixes**: layout glitches, broken interactions, console errors, anything that misbehaves
+- 🐛 **Bug fixes**: layout glitches, broken interactions, console errors
 - ♿ **Accessibility improvements**: focus handling, contrast, screen-reader labels, keyboard support
-- 📱 **Responsive fixes**: anything that breaks on a particular phone, tablet or browser
-- ⚡ **Performance improvements**: smaller bundles, smoother animations, lazy-loading
-- 📝 **Docs**: typos, clearer README sections, better setup instructions
-- 💡 **Ideas**: new interactions or components that fit the visual style (open an issue first)
+- 📱 **Responsive fixes** for a specific phone, tablet or browser
+- ⚡ **Performance improvements**: smaller bundles, smoother animations, lazy loading, listener/animation cleanup
+- 🧪 **Tests and tooling** that fit the existing lightweight setup
+- 📝 **Docs**: typos, clearer sections, better setup instructions
+- 💡 **Ideas** that fit the visual style (open an issue first)
 
 ## What's not accepted
 
-The portfolio's *content* is personal, so please **don't open PRs that change**:
+The portfolio's *content and identity* are personal. **Do not open PRs that change, add or replace:**
 
 - Bio text, project descriptions, timeline entries, certificates, awards or research details
-- Photos, logos, brand art or any identity-related assets
-- Social links or contact details
-- Anything that adds tracking, analytics, ads or third-party scripts
+- Photos, logos, brand art or any identity-related asset (`public/art`, `public/certs`, `public/brand`, `logo.svg`)
+- Social links or contact details, including the contact form's destination
+- Project status, live-demo URLs or "facts" about RETL's work, unless the owner has asked for it. Statuses are deliberately conservative and must never be invented.
 
-If you're building **your own** portfolio from this, fork it and make it yours. That's what forks are for, and the [Make it yours](README.md#make-it-yours) section in the README tells you where to look.
+Also not accepted: tracking, analytics, ads, third-party scripts, autoplaying audio, or anything that puts a secret in frontend code.
+
+If you're building **your own** portfolio from this, fork it and make it yours. The README's project-showcase section explains the `data-*` attributes to edit. The reusable code is MIT; the personal content is not licensed for reuse (see [README](README.md#contributing-and-license)).
 
 ## Ground rules
 
-- Be kind and constructive. Assume good intent, give specific and respectful feedback, and keep discussions on-topic.
-- Harassment, hate speech and personal attacks aren't tolerated and will get you blocked.
-- Keep the site **silent**. The portfolio intentionally has no audio.
+- Be kind and constructive. Harassment, hate speech and personal attacks aren't tolerated and will get you blocked.
+- **Sound is optional.** It is off by default, remembered per visitor, and controllable from the top bar. Never make it autoplay or loud by default, and never remove the toggle.
+- Don't fabricate. Facts in the UI, in Mini RETL and in the docs must be traceable to the portfolio's own content.
 
-## Reporting a bug
+## Development prerequisites and setup
 
-Please [open an issue](https://github.com/rheillunio2-byte/RETL-Portfolio/issues/new) and include:
-
-1. **What happened** and what you expected instead
-2. **Steps to reproduce** (the exact interaction helps, e.g. "drag the second photo left quickly")
-3. **Device, OS and browser** with versions (e.g. *Pixel 7, Android 14, Chrome 131*)
-4. **Screenshots or a short screen recording**, if visual
-5. Any **console errors** (DevTools → Console)
-
-Search existing issues first to avoid duplicates.
-
-## Suggesting an idea
-
-Open an issue titled `Idea: …` describing the problem it solves or the experience it adds, and, if you can, a rough sketch of how it would look and behave. Please wait for a thumbs-up before spending time on a big PR.
-
-## Development setup
-
-Requires **Node.js 18+**.
+Requires **Node.js 18+** and Git. (Python 3 with Pillow is only needed to regenerate the README/CONTRIBUTING header GIFs.)
 
 ```bash
-# 1. Fork the repo on GitHub, then clone your fork
-git clone https://github.com/<your-username>/RETL-Portfolio.git
+git clone https://github.com/<your-username>/RETL-Portfolio.git   # your fork
 cd RETL-Portfolio
-
-# 2. Install and run
-npm install
-npm run dev          # http://localhost:5173
-
-# 3. Before opening a PR
-npm run build        # must pass with no errors
-npm run preview      # sanity-check the production build
+npm ci
+npm run dev        # http://localhost:5173
 ```
 
-## Making a change
+Before opening a PR:
 
-1. **Create a branch** from `main`, with a descriptive name:
-   `fix/dock-focus-ring`, `a11y/palette-aria`, `perf/lazy-wall`, `docs/readme-deploy`
-2. **Keep the PR focused.** One fix or feature per PR; unrelated cleanups go in their own.
-3. **Test it** against the checklist below.
-4. **Commit** with clear messages. [Conventional Commits](https://www.conventionalcommits.org) style is preferred:
-   `fix: keep the photo deck from throwing while busy`
-   `feat: add keyboard shortcut hint to the palette`
-   `docs: clarify GitHub Pages deployment`
-5. **Open a pull request** against `main`, describe *what* and *why*, link the issue (`Closes #12`) and attach before/after screenshots for visual changes.
+```bash
+npm run check      # asset references, header GIFs, grounding file in sync, secret scan
+npm test           # offline tests for api/mini-retl.js
+npm run build      # must pass; also regenerates api/_projects.json
+```
 
-## How the code is organised
+## Project architecture
 
-- The page is **plain HTML + vanilla ES modules**. Content lives in `index.html`, global styling in `src/style.css`, behaviour in `src/main.js` and the feature modules next to it (`extras.js`, `frames.js`, `star.js`, `intro.js`).
+- The page is **plain HTML + vanilla ES modules**. Content is in `index.html`, global styling in `src/style.css`, behaviour in `src/main.js` and feature modules beside it.
 - **React is used only for "islands"** in `src/components/`, mounted from `src/islands.jsx`. Don't turn the page into a React app.
-- Each feature keeps its **own CSS file** and **namespaced class names** (`.boot-*` for the intro, `.cmdk-*` for the palette, `.frame*` for the photo deck, `.star-*` for the star CTA) so styles never collide.
-- Heavy things (WebGL, canvas) should be **lazy-mounted** near the viewport, like the existing islands.
-- Colours and fonts come from the CSS variables at the top of `src/style.css`. Reuse them instead of hard-coding new values.
-- A full map of the repo is in the README's [Project structure](README.md#project-structure).
+- **The cards in `index.html` are the source of truth for projects.** `src/projects.js` reads them; the palette, Technology Map, Mini RETL, showcase dialog and `api/_projects.json` all derive from them. Don't add a second copy of project data. Extra verified facts go in `src/project-details.js`.
+- Facts about RETL that Mini RETL and the optional AI function share live in `src/mini/facts.js`.
+- `api/mini-retl.js` is an optional Vercel function. Secrets only ever come from `process.env` there.
+- Each feature keeps its **own CSS file** and **namespaced class names** (`.boot-*`, `.cmdk-*`, `.frame*`, `.star-*`, `.pd*` for the project dialog, `.mr-*` for Mini RETL).
+- A repo map is in the README's [Technical architecture](README.md#technical-architecture).
 
-## Code style
+## Coding conventions
 
-- Match the surrounding code: 2-space indentation, double quotes in JS, `const`/`let` (no `var`), small focused functions.
-- Prefer **no new dependencies**. If you truly need one, explain why in the PR (bundle size matters here).
-- Write comments that explain *why*, not *what*.
-- Don't leave `console.log` debugging behind.
-- Keep images web-optimised (resize and compress before committing; big originals don't belong in `public/`).
+- Match surrounding code: 2-space indentation, double quotes, `const`/`let`, small focused functions.
+- **No new dependencies** without a strong reason in the PR (bundle size matters).
+- Build DOM with `textContent`/`createElement` (or escape) for any data that didn't come from your own source. No `innerHTML` with unescaped external text.
+- Every listener, observer and animation frame you add needs cleanup or a clear lifetime; pause loops while `document.hidden`.
+- Comments explain *why*, not *what*. No stray `console.log`.
+- Images: resize and compress before committing; big originals don't belong in `public/`.
 
-## Pull request checklist
+## Branch naming and commit conventions
 
-Before you request a review, please check:
+Branch from `main`: `fix/dock-focus-ring`, `a11y/palette-aria`, `perf/lazy-wall`, `feat/showcase-sort`, `docs/readme-deploy`.
 
-- [ ] `npm run build` passes with no errors or new warnings
-- [ ] Works in the latest **Chrome, Firefox and Safari** (or you've noted which you couldn't test)
-- [ ] Checked on a **narrow mobile viewport** (~375px) and on desktop
-- [ ] **`prefers-reduced-motion`** is respected (turn it on in your OS or DevTools and confirm)
-- [ ] **Keyboard-only** use still works and focus is visible; interactive elements have accessible names
-- [ ] No sound, tracking, analytics or new third-party requests were added
-- [ ] No personal content (text, photos, links, certificates) was changed
-- [ ] Screenshots or a screen recording are attached for visual changes
-- [ ] Docs updated if behaviour or setup changed
+Use [Conventional Commits](https://www.conventionalcommits.org): `fix: keep the photo deck from throwing while busy`, `feat: …`, `docs: …`, `perf: …`, `a11y: …`, `chore: …`. Keep PRs focused: one fix or feature each.
 
-## Security
+## Testing requirements
 
-If you find a security issue (for example, something that could expose visitor data or abuse the contact form), please **don't** open a public issue. Email **rheillunio2@gmail.com** with the details and give me a reasonable chance to fix it first.
+- `npm run check`, `npm test` and `npm run build` must pass (CI runs all three).
+- For UI changes, test by hand in a real browser: desktop and a ~375px viewport, keyboard only, and with `prefers-reduced-motion` on. Say which browsers you actually used; don't tick a box you didn't test.
+- If you change the API function, add or update a case in `scripts/test-api.mjs`.
+- If you change a project card, run `npm run build` and commit the regenerated `api/_projects.json`.
+
+## Pull request workflow
+
+1. Open an issue first for anything non-trivial.
+2. Fork, branch, commit, push.
+3. Open a PR against `main` using the template: *what* and *why*, linked issue (`Closes #12`), before/after screenshots for visual changes.
+4. CI must be green. Address review comments with follow-up commits.
+
+## Accessibility expectations
+
+- Everything operable by keyboard with a **visible focus indicator**; dialogs trap and restore focus and close on <kbd>Esc</kbd> (prefer native `<dialog>`).
+- Buttons and links have meaningful accessible names; images have appropriate `alt` text (empty for decorative).
+- Respect **`prefers-reduced-motion`**: motion must degrade, not just slow down.
+- Don't rely on colour alone; keep text contrast sufficient on the dark background.
+- Announce dynamic results (e.g. filters) through a polite live region.
+- Touch targets ≥ 32px on mobile; no horizontal scrolling at 375px.
+
+## Security reporting
+
+If you find a security issue (for example, something that could expose visitor data, leak a credential, or abuse the contact form or `/api/mini-retl`), please **don't** open a public issue. Email **rheillunio2@gmail.com** with the details and allow a reasonable time to fix it first. Never commit real keys; use `.env.example` as the template.
 
 ## Questions?
 
-Open a [discussion or issue](https://github.com/rheillunio2-byte/RETL-Portfolio/issues), or reach out through the links in the README. And if you just enjoyed the project, a ⭐ on the repo is the nicest contribution of all.
+Open an [issue](https://github.com/rheillunio2-byte/RETL-Portfolio/issues) or use the links in the README. And if you just enjoyed the project, a ⭐ on the repo is the nicest contribution of all.
 
 Thank you for helping make this better! 💜
